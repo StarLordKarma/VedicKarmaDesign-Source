@@ -69,7 +69,7 @@ jobs:
       - run: RUN_PIPELINE_MYSQL_TESTS=true pnpm exec vitest run server/pipeline-mysql.integration.test.ts server/control-room.mysql.integration.test.ts
 
   sandbox-e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
