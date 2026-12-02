@@ -1,0 +1,41 @@
+diff --git a/dist/adapter.cjs b/dist/adapter.cjs
+--- a/dist/adapter.cjs
++++ b/dist/adapter.cjs
+@@ -1,7 +1,8 @@
+ "use strict";
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.MetaMaskAdapter = exports.MetaMaskAdapterName = void 0;
+-const chain_agnostic_permission_1 = require("@metamask/chain-agnostic-permission");
++// The adapter only needs this protocol property, not the permission controller.
++const TRON_ACCOUNT_CHANGED_NOTIFICATIONS = 'tron_accountChanged_notifications';
+ const multichain_api_client_1 = require("@metamask/multichain-api-client");
+ const tronwallet_abstract_adapter_1 = require("@tronweb3/tronwallet-abstract-adapter");
+ const icon_1 = require("./icon.cjs");
+@@ -351,7 +352,7 @@
+                 },
+             },
+             sessionProperties: {
+-                [chain_agnostic_permission_1.KnownSessionProperties.TronAccountChangedNotifications]: true,
++                [TRON_ACCOUNT_CHANGED_NOTIFICATIONS]: true,
+             },
+         });
+         // Wait for the accountChanged event to know which one to use, timeout after 2000ms
+diff --git a/dist/adapter.mjs b/dist/adapter.mjs
+--- a/dist/adapter.mjs
++++ b/dist/adapter.mjs
+@@ -1,4 +1,5 @@
+-import { KnownSessionProperties } from "@metamask/chain-agnostic-permission";
++// The adapter only needs this protocol property, not the permission controller.
++const TRON_ACCOUNT_CHANGED_NOTIFICATIONS = 'tron_accountChanged_notifications';
+ import { getDefaultTransport, getMultichainClient, isMetamaskInstalled } from "@metamask/multichain-api-client";
+ import { Adapter, AdapterState, WalletConnectionError, WalletDisconnectedError, WalletReadyState, WalletSignMessageError, WalletSignTransactionError } from "@tronweb3/tronwallet-abstract-adapter";
+ import { metamaskIcon } from "./icon.mjs";
+@@ -348,7 +349,7 @@
+                 },
+             },
+             sessionProperties: {
+-                [KnownSessionProperties.TronAccountChangedNotifications]: true,
++                [TRON_ACCOUNT_CHANGED_NOTIFICATIONS]: true,
+             },
+         });
+         // Wait for the accountChanged event to know which one to use, timeout after 2000ms
