@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { renderPage } from "../reading-core/site.mjs";
 import { SITE } from "../reading-core/locales/site-copy.mjs";
 
-const script = readFileSync("reading-core/app.mjs", "utf8").replace(/^import .*;$/gm, "");
+const script = readFileSync("reading-core/form-inputs.mjs", "utf8").replace(/^export /gm, "") + "\n" + readFileSync("reading-core/app.mjs", "utf8").replace(/^import .*;$/gm, "");
 it.each(["sample-western", "sample-tarot", "offers-vedic", "western", "tarot"])("opens the correct visible product for a direct #%s marketing link", hash => {
   const dom = new JSDOM(renderPage("de"), { url: `https://karmalifedesign.com/?lang=de#${hash}`, runScripts: "outside-only" });
   const window = dom.window as any;

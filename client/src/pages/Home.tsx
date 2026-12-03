@@ -1,4 +1,5 @@
 import React, { FormEvent, useEffect, useRef, useState } from "react";
+import { FORM_INPUT_COPY, parseDateInput, formatDateInput, parseTimeInput } from "../../../reading-core/form-inputs.mjs";
 import CelestialIllustration from "@/components/CelestialIllustration";
 import ReportSample from "@/components/ReportSample";
 import { READING_PRICES } from "@shared/pricing";
@@ -579,6 +580,7 @@ export default function Home() {
   );
   const formRef = useRef<HTMLFormElement>(null);
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
+  const dateFieldLocale = useRef<Locale>(locale);
   const publicSearch = useSearch();
   useEffect(() => { setLocale(getInitialLocale()); }, [publicSearch]);
   const copy = COPY[locale];
@@ -767,6 +769,16 @@ export default function Home() {
   }
 
   useEffect(() => {
+    const field = formRef.current?.elements.namedItem("birthDate") as HTMLInputElement | null;
+    if (field && dateFieldLocale.current !== locale) {
+      const canonical = parseDateInput(field.value, dateFieldLocale.current);
+      if (canonical) field.value = formatDateInput(canonical, locale);
+      setFormError("");
+    }
+    dateFieldLocale.current = locale;
+  }, [locale]);
+
+  useEffect(() => {
     window.localStorage.setItem("public-locale", locale);
     document.documentElement.lang = HTML_LOCALES[locale];
   }, [locale]);
@@ -888,8 +900,8 @@ export default function Home() {
       savedAt,
       name: value("name"),
       email: value("email"),
-      birthDate: value("birthDate"),
-      birthTime: value("birthTime"),
+      birthDate: parseDateInput(value("birthDate"), locale) ?? "",
+      birthTime: parseTimeInput(value("birthTime")) ?? "",
       birthCity: value("birthCity"),
       birthCountry: value("birthCountry"),
       language: value("language") || "English",
@@ -940,11 +952,25 @@ export default function Home() {
         ).focus();
       return;
     }
+    const birthDate = parseDateInput(String(form.get("birthDate") ?? ""), locale);
+    const birthTime = parseTimeInput(String(form.get("birthTime") ?? ""));
+    const rejectField = (field: string, message: string) => {
+      setFormError(message);
+      (event.currentTarget.elements.namedItem(field) as HTMLElement | null)?.focus();
+    };
+    if (!birthDate || birthDate < "1800-01-01" || birthDate > new Date().toISOString().slice(0, 10)) {
+      rejectField("birthDate", FORM_INPUT_COPY[locale].dateError);
+      return;
+    }
+    if (!birthTime) {
+      rejectField("birthTime", FORM_INPUT_COPY[locale].timeError);
+      return;
+    }
     const parsed = bookingSchema.safeParse({
       name: form.get("name"),
       email: form.get("email"),
-      birthDate: form.get("birthDate"),
-      birthTime: form.get("birthTime"),
+      birthDate,
+      birthTime,
       birthCity: form.get("birthCity"),
       birthCountry: form.get("birthCountry"),
       language: form.get("language"),
@@ -967,7 +993,10 @@ export default function Home() {
     if (!parsed.success) {
       setConsentError(false);
       setFormError(
-        parsed.error.issues[0]?.message ?? publicFormCopy[locale].required
+        parsed.error.issues[0]?.path[0] === "birthDate" ? FORM_INPUT_COPY[locale].dateError
+          : parsed.error.issues[0]?.path[0] === "birthTime" ? FORM_INPUT_COPY[locale].timeError
+          : parsed.error.issues[0]?.path[0] === "email" ? publicFormCopy[locale].invalidEmail
+          : publicFormCopy[locale].required
       );
       return;
     }
@@ -1137,7 +1166,7 @@ export default function Home() {
           <a
             href="#top"
             className="flex items-center gap-3"
-            aria-label="Jyotish home"
+            aria-label={({ en: "Jyotish home", ru: "Джйотиш — главная", es: "Jyotish — inicio", de: "Jyotish — Startseite" })[locale]}
           >
             <span className="vedic-icon-pulse grid h-10 w-10 place-items-center rounded-full bg-[#b55b39] text-[#fffaf4] shadow-[0_8px_24px_rgba(181,91,57,0.22)]">
               <Sun size={19} strokeWidth={1.6} />
@@ -1196,7 +1225,7 @@ export default function Home() {
           <button
             className="rounded-lg p-2 md:hidden"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            aria-label={({ en: "Toggle menu", ru: "Открыть или закрыть меню", es: "Abrir o cerrar el menú", de: "Menü öffnen oder schließen" })[locale]}
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -2035,6 +2064,7 @@ export default function Home() {
                           <button
                             type="button"
                             className="cursor-help border-b border-dotted border-[#e8d9c0]/70 text-left focus:outline-none focus:ring-2 focus:ring-[#e1b046] focus:ring-offset-2 focus:ring-offset-[#28231f]"
+                            aria-label={`${copy.date} — ${copy.dateHint}`}
                           >
                             {copy.date}
                           </button>
@@ -2045,11 +2075,15 @@ export default function Home() {
                       </Tooltip>
                       <input
                         required
-                        defaultValue={initialDraft?.birthDate}
+                        defaultValue={initialDraft?.birthDate ? formatDateInput(initialDraft.birthDate, locale) : ""}
                         aria-label={copy.date}
                         lang={HTML_LOCALES[locale]}
-                        title={publicFormCopy[locale].invalidDate}
-                        type="date"
+                        title={FORM_INPUT_COPY[locale].dateHint}
+                        placeholder={FORM_INPUT_COPY[locale].datePlaceholder}
+                        inputMode="text"
+                        autoComplete="bday"
+                        maxLength={10}
+                        type="text"
                         name="birthDate"
                         className="mt-2 w-full rounded-xl border border-[#fffaf4]/15 bg-[#fffaf4]/8 px-4 py-3 text-[#fffaf4] outline-none focus:border-[#e1b046]"
                       />
@@ -2063,6 +2097,7 @@ export default function Home() {
                           <button
                             type="button"
                             className="cursor-help border-b border-dotted border-[#e8d9c0]/70 text-left focus:outline-none focus:ring-2 focus:ring-[#e1b046] focus:ring-offset-2 focus:ring-offset-[#28231f]"
+                            aria-label={`${copy.time} — ${copy.timeHint}`}
                           >
                             {copy.time}
                           </button>
@@ -2076,8 +2111,11 @@ export default function Home() {
                         defaultValue={initialDraft?.birthTime}
                         aria-label={copy.time}
                         lang={HTML_LOCALES[locale]}
-                        title={publicFormCopy[locale].invalidTime}
-                        type="time"
+                        title={FORM_INPUT_COPY[locale].timeHint}
+                        placeholder={FORM_INPUT_COPY[locale].timePlaceholder}
+                        inputMode="text"
+                        maxLength={5}
+                        type="text"
                         name="birthTime"
                         className="mt-2 w-full rounded-xl border border-[#fffaf4]/15 bg-[#fffaf4]/8 px-4 py-3 text-[#fffaf4] outline-none focus:border-[#e1b046]"
                       />

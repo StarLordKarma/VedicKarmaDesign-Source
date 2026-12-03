@@ -1,3 +1,4 @@
+import {validateLocalizedForm} from '../form-inputs.mjs';
 import { MANUAL_COPY } from "./manual-copy.mjs";
 const root = document.querySelector("#manual-root"),
   feedback = document.querySelector("#manual-feedback");
@@ -20,6 +21,7 @@ async function load() {
     const d = await r.json(),
       c = MANUAL_COPY[d.locale] || MANUAL_COPY.en;
     document.documentElement.lang = d.locale;
+    document.title = c.title + " · Karma Life Design";
     root.replaceChildren();
     const panel = el("section", undefined, "manual-panel");
     panel.append(
@@ -52,7 +54,7 @@ async function load() {
       panel.append(
         el(
           "p",
-          `${messages[d.locale] || messages.en}: ${(["accepted", "delivered"].includes(d.orderFlow.acknowledgement) ? { en: "Accepted by email service", ru: "Принято почтовым сервисом", es: "Aceptado por el servicio de correo", de: "Vom E-Mail-Dienst angenommen" } : { en: "Awaiting acceptance email", ru: "Ожидается письмо о принятии", es: "Correo de aceptación pendiente", de: "Annahmebestätigung ausstehend" })[d.locale] || "—"} · ${d.orderFlow.scheduledAt ? new Date(d.orderFlow.scheduledAt).toLocaleString() : "—"}`
+          `${messages[d.locale] || messages.en}: ${(["accepted", "delivered"].includes(d.orderFlow.acknowledgement) ? { en: "Accepted by email service", ru: "Принято почтовым сервисом", es: "Aceptado por el servicio de correo", de: "Vom E-Mail-Dienst angenommen" } : { en: "Awaiting acceptance email", ru: "Ожидается письмо о принятии", es: "Correo de aceptación pendiente", de: "Annahmebestätigung ausstehend" })[d.locale] || "—"} · ${d.orderFlow.scheduledAt ? new Date(d.orderFlow.scheduledAt).toLocaleString(d.locale) : "—"}`
         )
       );
     }
@@ -75,6 +77,7 @@ async function load() {
       const form = el("form"),
         label = el("label", c.reason),
         reason = el("textarea");
+      form.noValidate = true;
       reason.required = true;
       reason.minLength = 10;
       reason.maxLength = 1000;
@@ -84,6 +87,8 @@ async function load() {
       form.append(el("h3", c.request), label, submit);
       form.onsubmit = async e => {
         e.preventDefault();
+        const issue=validateLocalizedForm(form,d.locale);
+        if(issue){feedback.textContent=issue.message;feedback.setAttribute('role','alert');return;}
         submit.disabled = true;
         try {
           const r = await fetch(

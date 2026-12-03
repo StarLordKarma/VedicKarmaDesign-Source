@@ -13,6 +13,7 @@ import { COPY } from "@shared/i18n";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Home from "./Home";
+import { FORM_INPUT_COPY } from "../../../reading-core/form-inputs.mjs";
 
 const mutationState = { isPending: false, mutate: vi.fn() };
 const pdfMutationState = { isPending: false, mutate: vi.fn() };
@@ -87,6 +88,61 @@ vi.mock("@/lib/trpc", () => ({
 }));
 
 describe("Home booking payment UX", () => {
+  it.each([
+    ["en", "04/12/1990"], ["ru", "12.04.1990"],
+    ["es", "12/04/1990"], ["de", "12.04.1990"],
+  ] as const)("controls date hints and saves canonical ISO in %s", (locale, date) => {
+    window.history.replaceState({}, "", `/?lang=${locale}`);
+    localStorage.setItem("vedic-booking-draft-v1", JSON.stringify({
+      savedAt: Date.now(), currency: "USD", birthDate: "1990-04-12", birthTime: "14:30",
+    }));
+    renderHome();
+    const field = screen.getByLabelText(COPY[locale].date);
+    expect(field).toHaveAttribute("type", "text");
+    expect(field).toHaveAttribute("placeholder", FORM_INPUT_COPY[locale].datePlaceholder);
+    expect(field).toHaveValue(date);
+    expect(screen.getByLabelText(COPY[locale].time)).toHaveAttribute("type", "text");
+    fireEvent.input(field, { target: { value: date } });
+    expect(JSON.parse(localStorage.getItem("vedic-booking-draft-v1") ?? "{}")).toMatchObject({ birthDate: "1990-04-12", birthTime: "14:30" });
+  });
+
+  it.each(["en", "ru", "es", "de"] as const)("rejects impossible dates with localized error in %s", locale => {
+    window.history.replaceState({}, "", `/?lang=${locale}`);
+    renderHome();
+    for (const [name, value] of Object.entries({ name: "Maya", email: "maya@example.com", birthDate: locale === "en" ? "02/31/1990" : locale === "es" ? "31/02/1990" : "31.02.1990", birthTime: "14:30", birthCity: "Berlin", birthCountry: "Germany" })) {
+      fireEvent.change(document.querySelector(`[name="${name}"]`)!, { target: { value } });
+    }
+    fireEvent.submit(document.querySelector('form[novalidate]')!);
+    expect(screen.getByRole("alert")).toHaveTextContent(FORM_INPUT_COPY[locale].dateError);
+    expect(mutationState.mutate).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["en", "04/12/1990", "Confirm and continue"],
+    ["ru", "12.04.1990", "Подтвердить и продолжить"],
+    ["es", "12/04/1990", "Confirmar y continuar"],
+    ["de", "12.04.1990", "Bestätigen und fortfahren"],
+  ] as const)("submits canonical birth details from %s date input", (locale, date, confirm) => {
+    window.history.replaceState({}, "", `/?lang=${locale}`);
+    renderHome();
+    for (const [name, value] of Object.entries({ name: "Maya", email: "maya@example.com", birthDate: date, birthTime: "14:30", birthCity: "Berlin", birthCountry: "Germany" })) {
+      fireEvent.change(document.querySelector(`[name="${name}"]`)!, { target: { value } });
+    }
+    fireEvent.click(screen.getByLabelText(publicFormCopy[locale].privacyLabel));
+    fireEvent.submit(document.querySelector('form[novalidate]')!);
+    fireEvent.click(screen.getByRole("button", { name: confirm }));
+    expect(mutationState.mutate).toHaveBeenCalledWith(expect.objectContaining({ birthDate: "1990-04-12", birthTime: "14:30" }));
+  });
+
+  it("preserves the date when switching field locales", () => {
+    renderHome();
+    const field = screen.getByLabelText("Date of birth");
+    fireEvent.input(field, { target: { value: "04/12/1990" } });
+    fireEvent.change(screen.getAllByRole("combobox", { name: "Language" })[0], { target: { value: "es" } });
+    expect(screen.getByLabelText("Fecha de nacimiento")).toHaveValue("12/04/1990");
+    expect(JSON.parse(localStorage.getItem("vedic-booking-draft-v1") ?? "{}")).toMatchObject({ birthDate: "1990-04-12" });
+  });
+
   it("does not expose a customer file attachment input", () => {
     renderHome();
     expect(document.querySelector('input[type="file"]')).toBeNull();

@@ -176,7 +176,7 @@ export const SITE={
     "facts": "Calculated details",
     "questionLabel": "A question to consider",
     "returned": "Your most recent reading in this visit",
-    "dateFormat": "Date and time are entered in your browser’s local format.",
+    "dateFormat": "Enter dates as MM/DD/YYYY and time in 24-hour HH:mm format.",
     "heroProducts": [
       "Today's forecast",
       "Monthly forecast",
@@ -380,7 +380,7 @@ export const SITE={
     "facts": "Расчётные данные",
     "questionLabel": "Вопрос для размышления",
     "returned": "Ваш последний отчёт в этом сеансе",
-    "dateFormat": "Формат даты и времени зависит от настроек браузера.",
+    "dateFormat": "Введите дату в формате ДД.ММ.ГГГГ и время в 24-часовом формате ЧЧ:ММ.",
     "heroProducts": [
       "Прогноз на сегодня",
       "Прогноз на месяц",
@@ -584,7 +584,7 @@ export const SITE={
     "facts": "Datos calculados",
     "questionLabel": "Una pregunta para pensar",
     "returned": "Tu lectura más reciente de esta visita",
-    "dateFormat": "La fecha y la hora usan el formato local de tu navegador.",
+    "dateFormat": "Introduce la fecha como DD/MM/AAAA y la hora de 24 horas como HH:mm.",
     "heroProducts": [
       "Pronóstico de hoy",
       "Pronóstico mensual",
@@ -788,7 +788,7 @@ export const SITE={
     "facts": "Berechnete Angaben",
     "questionLabel": "Eine Frage zum Nachdenken",
     "returned": "Ihre letzte Deutung in diesem Besuch",
-    "dateFormat": "Datum und Uhrzeit verwenden das örtliche Format Ihres Browsers.",
+    "dateFormat": "Datum als TT.MM.JJJJ und Uhrzeit im 24-Stunden-Format HH:mm eingeben.",
     "heroProducts": [
       "Tagesausblick",
       "Monatsausblick",
