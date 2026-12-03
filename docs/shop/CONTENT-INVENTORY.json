@@ -1,0 +1,910 @@
+{
+  "date": "2026-12-03",
+  "baseSha": "1fa065dcbcc4c8f0410affe7c999a7bf576d2f88",
+  "privateCustomerArtifactsAccessed": false,
+  "files": [
+    {
+      "path": "client/public/backgrounds/hero-celestial-temple-mobile.jpg",
+      "sha256": "6f94d69a00a5004587071f09cfc85256e6b11266f2d17608543e515e974a5b7f",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "client/public/backgrounds/hero-celestial-temple.jpg",
+      "sha256": "84f830a7e95c4b808aa657fdbadfaa2d495b953cea1e24bfe3ca8de2936dd52e",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "client/public/backgrounds/mandala-orbit.svg",
+      "sha256": "fa6f3bb65a61467b553159d131a1fe6f833950ed2c4d5e0b8b83363c649fb8ec",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "client/public/backgrounds/nakshatra-wheel.svg",
+      "sha256": "9a707043e71f8b7c71ac7a0ebb1a661bd49ebed5c3968e8e43bdd27db8372508",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "client/public/backgrounds/pdf-cosmic-tree-300dpi.jpg",
+      "sha256": "f73b5f104c0aedf1cf6f2973b12aa2d2e95cec4364a9bee797bcc5105daef747",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "client/public/backgrounds/pdf-meru-cover-300dpi.jpg",
+      "sha256": "dc73848111fac2c46ae012d57b217ca28108c53fc33c41faf172d8ffc88eee95",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "client/public/backgrounds/sacred-grid.svg",
+      "sha256": "16beaeb31b72547db894f4f7ac224fdc01645e4e9bb33c56254ab635848871d7",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "client/public/backgrounds/section-lotus-mandala.jpg",
+      "sha256": "5455fad43fe5df03930ef9c5cc8a297da3f7633b28a17d3ee2d08057a24c1d75",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "client/public/backgrounds/star-field.svg",
+      "sha256": "8938e4de9ab844e1656c123bb9b3b3d710de425ab98e2af6d4c4d0b973a57206",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "client/public/samples/reading-page-1.webp",
+      "sha256": "991f7cd4793bbf64a441b2d164b405eca6759622d1af71b90ef935c68f908841",
+      "locale": "mixed/not-inferred",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "client/public/samples/reading-page-2.webp",
+      "sha256": "5c9d2b54b2bf910f43d3c5d45e41f8b810e23ed9c2c416c846daa180bffff61a",
+      "locale": "mixed/not-inferred",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "client/public/samples/reading-page-3.webp",
+      "sha256": "7943e994b25f1ac13ac24215e500c6ba4b5e4d04d62bab249ca7a9444bfa73d2",
+      "locale": "mixed/not-inferred",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "client/public/samples/vedic-reading-sample.pdf",
+      "sha256": "75a88e92c5bb4b6f3b3a22ac5655f2571b12cab95f884168baf79f48197a41c8",
+      "locale": "mixed/not-inferred",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "client/src/components/ReportSample.tsx",
+      "sha256": "21fa307f7bfd948d70383b4c8ba41ccc8e094a38f53304ca1acd4b0af548717c",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "docs/promotion/ARTICLE-UNKNOWN-BIRTH-TIME.md",
+      "sha256": "a60ee89dfbe80295f1c0fd53fc98112e8b7e347dfdf735d71dce2219c21ee0ff",
+      "locale": "mixed/not-inferred",
+      "status": "pending legacy-marketing review",
+      "scope": "file/hash inventory only; no posting or claim of current listing state"
+    },
+    {
+      "path": "docs/promotion/CONTENT-KIT.md",
+      "sha256": "a86f0c97bd5a5b93617d81601d1ff096528db34a106fb9b132161848c0624570",
+      "locale": "mixed/not-inferred",
+      "status": "pending legacy-marketing review",
+      "scope": "file/hash inventory only; no posting or claim of current listing state"
+    },
+    {
+      "path": "docs/promotion/CRYPTO-AUDIENCE-2026-10-24.md",
+      "sha256": "d205e9e4c9a3bdb10cdf79b75a807ff41914a79a94e2c86d5631ca728d287f03",
+      "locale": "mixed/not-inferred",
+      "status": "pending legacy-marketing review",
+      "scope": "file/hash inventory only; no posting or claim of current listing state"
+    },
+    {
+      "path": "docs/promotion/EXECUTION-2026-10-24.md",
+      "sha256": "a7daa737afa6c51582df81ed966da92c8e195b3129bf0c5719cd9473ce72b3e6",
+      "locale": "mixed/not-inferred",
+      "status": "pending legacy-marketing review",
+      "scope": "file/hash inventory only; no posting or claim of current listing state"
+    },
+    {
+      "path": "docs/promotion/LANGUAGE-FORUMS-2026-10-24.md",
+      "sha256": "952cfc43fd89d88aec4bb50d03e6b9872ae065e8615d45e2fae8fda085b0c957",
+      "locale": "mixed/not-inferred",
+      "status": "pending legacy-marketing review",
+      "scope": "file/hash inventory only; no posting or claim of current listing state"
+    },
+    {
+      "path": "docs/promotion/LAUNCH-POSTS-DE-ES.md",
+      "sha256": "b8247755a0b350586d667b41dc50892a6405e55aae3e4fdd4add7b550f8366cf",
+      "locale": "mixed/not-inferred",
+      "status": "pending legacy-marketing review",
+      "scope": "file/hash inventory only; no posting or claim of current listing state"
+    },
+    {
+      "path": "docs/promotion/PAYMENTS-GERMANY-2026-10-24.md",
+      "sha256": "06c2a19710d4e4ad39d863443d9c2ac20e3e8895e823fd942cd751208bffc44a",
+      "locale": "mixed/not-inferred",
+      "status": "pending legacy-marketing review",
+      "scope": "file/hash inventory only; no posting or claim of current listing state"
+    },
+    {
+      "path": "docs/promotion/PLAN-2026-10-23.md",
+      "sha256": "6ec1c5bf354f069a9cee56e35df57da8287a51610b439707a88fa672ff09d296",
+      "locale": "mixed/not-inferred",
+      "status": "pending legacy-marketing review",
+      "scope": "file/hash inventory only; no posting or claim of current listing state"
+    },
+    {
+      "path": "docs/promotion/WORK-LOG.md",
+      "sha256": "969524d239b170fc03dfd11abaf9850f3631414ad5f9130520d977005ed4e526",
+      "locale": "mixed/not-inferred",
+      "status": "pending legacy-marketing review",
+      "scope": "file/hash inventory only; no posting or claim of current listing state"
+    },
+    {
+      "path": "reading-core/assets/pdf/tarot-01.jpg",
+      "sha256": "257184029850b2693f9df77f9bf9e1da1afcb1052b67c31256e167e2fbd404fb",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/tarot-02.jpg",
+      "sha256": "d288f6c3488412e8fdf950867a812d28f711ce9e3762e03087eaadb85627f3f3",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/tarot-03.jpg",
+      "sha256": "aa6a2c156d6197d29fe755fcad80969fef2d699be0f2b30e6defd7985f833b6a",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/tarot-04.jpg",
+      "sha256": "fecf108683d3cf9c3a232f76992b77923e403a2dfd9a107cd8ac57fdddc70c9e",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/tarot-05.jpg",
+      "sha256": "8589658847eafb0a51f84b3279251e1449994f4a2fab04815d791592e647ad81",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/tarot-06.jpg",
+      "sha256": "e27ff69f61ba5067f501e06a19e80287ddb490cdd77d1607685ee50d963eeca5",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/tarot-07.jpg",
+      "sha256": "d4ec5e25d6998d5fdca612354afe4aad3d62ebe9721e3e3f2131c84ba338eedf",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/tarot-08.jpg",
+      "sha256": "7b6bdc88a35b6331186d47642711ef0346b3165ca4832127b02ba21b29b43afe",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/tarot-09.jpg",
+      "sha256": "44e6b3373b228dd3eabde91660ade2365ab4215d79525b9004dc034fedd83a29",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/tarot-10.jpg",
+      "sha256": "d3ef0e25eae9d79b9449a96bc28c558f53491c40dd6f50e65caa41a120fcc5d6",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/vedic-01.jpg",
+      "sha256": "3186c81bf5c165c36a976665e30795f35d5e4291f60bf14edf802f90f808c8b3",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/vedic-02.jpg",
+      "sha256": "fce54e7b6224e635e81d07c0d19fa70fa70fbab73b0b887644a9da43cd5f1d36",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/vedic-03.jpg",
+      "sha256": "e2f8e78a1133a48c36fb15e788115ea921cb4096b73325b919d30044ec25ad19",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/vedic-04.jpg",
+      "sha256": "77c57a5ea9afb30ae617c9d024c2beb7fc1f26823512d4e73a55c3fea94ec5c8",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/vedic-05.jpg",
+      "sha256": "495567b229c039ae53749f4cc0b41e16e4c6ad178eb379577ad31acbb9ddd56a",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/vedic-06.jpg",
+      "sha256": "e0994c4d9d151be82721262ecc531995feaf0bffe2d6082203669e49ac013cdf",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/vedic-07.jpg",
+      "sha256": "120dfc3075e53adfcc92a17962441ae89d5320c86a09dbad5095748b5c6027ef",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/vedic-08.jpg",
+      "sha256": "77cf40b83c6837010a92bb0b08f82bc39280d4b5008776f86212943d26ba148a",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/vedic-09.jpg",
+      "sha256": "5a37ca5e580495d003466fe9b0115e63e4ea5418d9553bbb2d785ebf4cd7ff9d",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/vedic-10.jpg",
+      "sha256": "bc6f6a9013634407671fefca54760ab221f64bbb24bdce91961ebccbaef32205",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/western-01.jpg",
+      "sha256": "f9b0551ae779fcabdcdff9d624a1cae203b44fb34e5b972ec14e6cfb402df11f",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/western-02.jpg",
+      "sha256": "3285124a806e21b95212715d05a94c23545bc508251c72e15bdc790d0d9ccd9d",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/western-03.jpg",
+      "sha256": "c06fdab35549608f78343924fa69653269610695dc939ab7c1ffd793bda8100d",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/western-04.jpg",
+      "sha256": "3faacbb58010e1220fa67fde90404704ae33ad51f740a358295b51430198c8d0",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/western-05.jpg",
+      "sha256": "63ddf7c1af1ea317477209ac28dc2895bd674e01e82472795b9e8a844bc2f344",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/western-06.jpg",
+      "sha256": "6c6bc3e6a6cec7b21591cada7b3853d4fc42f0ca5a9ea42997a73d1b3d3a98db",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/western-07.jpg",
+      "sha256": "4edce50238ce1ba6be455f24b10def8ea67d57a96d55e56c748e20d5697a6fd7",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/western-08.jpg",
+      "sha256": "8956bb5dbbd4bae63616c234f8ccc1b651c6a2fda94f353c3a4c7652dead00bd",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/western-09.jpg",
+      "sha256": "f95637c98050218b8116105859da8cb17c2bb2aae1ef9472d8ac4cef268e8419",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/pdf/western-10.jpg",
+      "sha256": "2963615c9224b191b42f139fa327b9145a627c27fcaa492e22a4c3e686f8e73f",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/tarot-ritual.jpg",
+      "sha256": "6b77cce117978b35e3591c53c506ec3ac22e02b4c1db64002186a04f9e83d960",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/vedic-main.jpg",
+      "sha256": "23cb7e6f065cb36fddfd4e54d176f82d9a6f631c653b4933f35b8b37a5a75311",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/vedic-temple.jpg",
+      "sha256": "45ecc67259df7ba3f649043e0bd3a1a5162332e68a5fec842eee74c24c501917",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/assets/western-atlas.jpg",
+      "sha256": "78ac4f2379a92eb3419f13c4c161226478d679f9c0a94f360217268538615604",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/engine/interpretation-v3.mjs",
+      "sha256": "b3d93229b27158cb66fd3b74cb9e005d6acf090172aec6747e29da847a8ed212",
+      "locale": "mixed/not-inferred",
+      "status": "reviewed-with-findings",
+      "scope": "assembly/prompt/static prose inspected; no customer-specific output generated or opened"
+    },
+    {
+      "path": "reading-core/engine/pdf.mjs",
+      "sha256": "4c7031650882672ae199f4a5bd488652eead408496c25f4ad1c14fc5de148d08",
+      "locale": "mixed/not-inferred",
+      "status": "reviewed-with-findings",
+      "scope": "assembly/prompt/static prose inspected; no customer-specific output generated or opened"
+    },
+    {
+      "path": "reading-core/engine/tarot.mjs",
+      "sha256": "501810baf820bf0263096abe44b2fede21add0d6d4759c490aa792c659f7ea66",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/engine/vedic-adapter.ts",
+      "sha256": "a6797d55dc6b9ac38472c36d5087af25dd75aa109082d43432b678e99cb0dbfe",
+      "locale": "mixed/not-inferred",
+      "status": "reviewed-with-findings",
+      "scope": "assembly/prompt/static prose inspected; no customer-specific output generated or opened"
+    },
+    {
+      "path": "reading-core/free-preview-copy.mjs",
+      "sha256": "846058712812901a8d433c375bd7d2ac6fc037a87a24a53a791a23e3f6f9266d",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "reading-core/locales/editorial.mjs",
+      "sha256": "59f5449a0b1b5e305799165bd1e8e89b822192f455ac506979e6e2d3580c0372",
+      "locale": "mixed/not-inferred",
+      "status": "sampled semantic review; full scripted text scan",
+      "scope": "all exported strings structurally scanned for six data modules; manually read full source portions and corresponding samples; not every meaning independently factchecked"
+    },
+    {
+      "path": "reading-core/locales/knowledge.mjs",
+      "sha256": "6dd9e6fb705f2e9fc97b6ae5dc4cee1b2d37383d0f73af72bc84d37fb7a8e86f",
+      "locale": "mixed/not-inferred",
+      "status": "sampled semantic review; full scripted text scan",
+      "scope": "all exported strings structurally scanned for six data modules; manually read full source portions and corresponding samples; not every meaning independently factchecked"
+    },
+    {
+      "path": "reading-core/locales/language.mjs",
+      "sha256": "e2a8b20a847e41de9b84be84b27ba30a462c13fef4c0573fbe3d25a31d66880a",
+      "locale": "mixed/not-inferred",
+      "status": "sampled semantic review; full scripted text scan",
+      "scope": "all exported strings structurally scanned for six data modules; manually read full source portions and corresponding samples; not every meaning independently factchecked"
+    },
+    {
+      "path": "reading-core/locales/site-copy.mjs",
+      "sha256": "a2ce9a5a0e52adcf2a0972fcdc17690d272abd5751227c44118f3cd055cf3a69",
+      "locale": "mixed/not-inferred",
+      "status": "reviewed-with-findings",
+      "scope": "EN/RU/ES/DE public copy read; scripted whole-module string scan"
+    },
+    {
+      "path": "reading-core/locales/tarot-bank.mjs",
+      "sha256": "8ef44548d0f648a917949acbc0e6868886f42647856133c4e81a0376e427fb2e",
+      "locale": "mixed/not-inferred",
+      "status": "sampled semantic review; full scripted text scan",
+      "scope": "all exported strings structurally scanned for six data modules; manually read full source portions and corresponding samples; not every meaning independently factchecked"
+    },
+    {
+      "path": "reading-core/locales/traditions.mjs",
+      "sha256": "17f79174df2571744c4903293f7ed12cf25bbcdca953bd1725f72b2210973c75",
+      "locale": "mixed/not-inferred",
+      "status": "sampled semantic review; full scripted text scan",
+      "scope": "all exported strings structurally scanned for six data modules; manually read full source portions and corresponding samples; not every meaning independently factchecked"
+    },
+    {
+      "path": "reading-core/locales/vedic-editorial.mjs",
+      "sha256": "8c647c4892a2162c5f1af7b665bbd3336ecf32cfe38e6e1c53a1383220d78374",
+      "locale": "mixed/not-inferred",
+      "status": "sampled semantic review; full scripted text scan",
+      "scope": "all exported strings structurally scanned for six data modules; manually read full source portions and corresponding samples; not every meaning independently factchecked"
+    },
+    {
+      "path": "reading-core/public/samples/de/tarot-1.webp",
+      "sha256": "41370e43effcbe3179654ad4c7b3a5dac299f7e62f74e5b0c8337606d1b1fd83",
+      "locale": "de",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/de/tarot-2.webp",
+      "sha256": "2f69a19c0395846d75bf6fcfdee7480c1bc901f5bb889b0005ceb01251e2f1e6",
+      "locale": "de",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/de/tarot-3.webp",
+      "sha256": "b043c636c7d6b5233523c204f85b4573c299d0891b864106c93c76492c1e0e1f",
+      "locale": "de",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/de/tarot.pdf",
+      "sha256": "8b3fa5525eec8670631783c8e5e2d8fa03d689ca846a9d6f746370dd25734579",
+      "locale": "de",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "reading-core/public/samples/de/vedic-1.webp",
+      "sha256": "30a3a721164bcf8559e22191d88617198d38269c9d2343cdf7fd64e10174541a",
+      "locale": "de",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/de/vedic-2.webp",
+      "sha256": "d13035af6d551be9ecafe022a2f8bbaf52a5cfdc59ac3973568a956fa1733cda",
+      "locale": "de",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/de/vedic-3.webp",
+      "sha256": "9fc0fcc1d7be7019d07264364ccfe8a757afe4664611007244a516ec662b5b48",
+      "locale": "de",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/de/vedic.pdf",
+      "sha256": "4c5281eb90799cdf44c7f7ad2e80510c9217d9dfcb3b0a8ed8f669bc9f4f1eb8",
+      "locale": "de",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "reading-core/public/samples/de/western-1.webp",
+      "sha256": "a017862a3f1cdf71a12be60088cfde623e681f1de6f55a7ed12783e7408897ec",
+      "locale": "de",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/de/western-2.webp",
+      "sha256": "783c9c431799636879a366feda0106551c432a26afaf9f184206707d943880f5",
+      "locale": "de",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/de/western-3.webp",
+      "sha256": "227b87fe480673e5011405e61b936f7349257e9fbb6bdf83af7987c0baae9a4d",
+      "locale": "de",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/de/western.pdf",
+      "sha256": "d12c015343491d2812d7457dd972e14e19873a8058026da9f0655ac0d0d49237",
+      "locale": "de",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "reading-core/public/samples/en/tarot-1.webp",
+      "sha256": "6ffb82aa135d8d515547d6c27e88b6c5bc75ea2b058c4c88baf0e21f2d5a7fa8",
+      "locale": "en",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/en/tarot-2.webp",
+      "sha256": "e9a3af8b2095b60096999066bec13943874c4914d8c4004b14629b5d6dfd82bc",
+      "locale": "en",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/en/tarot-3.webp",
+      "sha256": "2af0e4f54543b15e041f9566d1b2d220448cbe6de1786609711040ca95d0276f",
+      "locale": "en",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/en/tarot.pdf",
+      "sha256": "7b801f7cfea876a685d6ad8d78df67c4005b7d3f63bd8e70435268fb3e9560b7",
+      "locale": "en",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "reading-core/public/samples/en/vedic-1.webp",
+      "sha256": "2814d006bf21c4bf5633de343908e95d35e676a455223b6beec823f2f97ca767",
+      "locale": "en",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/en/vedic-2.webp",
+      "sha256": "fafff3152cb2ccfa6b1a53555ebd92a17f60c59548eed3b20fa612438734b95d",
+      "locale": "en",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/en/vedic-3.webp",
+      "sha256": "8a654fdcb919ebbc591006526e5c1d6701826f23839a4be25c41311d19cd2bc0",
+      "locale": "en",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/en/vedic.pdf",
+      "sha256": "cbdbadfaac379f63e78ec3fa35b0137ee46df66cc3b671071519dd6df00b1a1a",
+      "locale": "en",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "reading-core/public/samples/en/western-1.webp",
+      "sha256": "1ec3b1ea658a5dccd91bf35768e969f6a2c55eb18fec6a45d98f15631723652a",
+      "locale": "en",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/en/western-2.webp",
+      "sha256": "f0edf87023db43ec0695822ac41ff8908c1db275b8639d7562fbed7bf4d6f4cd",
+      "locale": "en",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/en/western-3.webp",
+      "sha256": "245aa5ae5492b18f3ee1aa23d7a73ae4d43e55d5389fd53a01d4a164423f4ac8",
+      "locale": "en",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/en/western.pdf",
+      "sha256": "a83528ef04f18a520c210ce19c2edd6d4bb6331a27bd1af40a823a9f3c51da28",
+      "locale": "en",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "reading-core/public/samples/es/tarot-1.webp",
+      "sha256": "3f0f4d87bbf1fd82e4f8bec9f9238ab54967c39fc0fa20a4384d94b5907cfea6",
+      "locale": "es",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/es/tarot-2.webp",
+      "sha256": "88d273bd5440d9fea836a11d130ac198009332f47c4ee575fbe08cde685ec757",
+      "locale": "es",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/es/tarot-3.webp",
+      "sha256": "7831d2755f55fbe6d7aaf18e96e0defd905500f055d4cf749ef4dfb318b794a7",
+      "locale": "es",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/es/tarot.pdf",
+      "sha256": "75749144f47670be0ed51eeeddb691c7fef1744c5d068294b1b69e6105d7fc91",
+      "locale": "es",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "reading-core/public/samples/es/vedic-1.webp",
+      "sha256": "06fee9f5811dbc7de5054dea6c5bff121707a0ba84a98f937d264c674dec1c71",
+      "locale": "es",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/es/vedic-2.webp",
+      "sha256": "bd5a122a45656059cdc430d5c595bb2385843a66f3e9f893c715ce97d61791f2",
+      "locale": "es",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/es/vedic-3.webp",
+      "sha256": "0a1ff7a3bfc5dd1ebb4bae62dfe9c176ddbb7d1bb8d3661e86ab50d3ac1d11a8",
+      "locale": "es",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/es/vedic.pdf",
+      "sha256": "b1882aa4e2f4d51e914160086fd57ef9dbe06fcb2761dd187f5a7fb291652ca3",
+      "locale": "es",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "reading-core/public/samples/es/western-1.webp",
+      "sha256": "9d0240de879f6f6ad4bd7258edd46bcd9bda24ca0e28fe47125ae2727033970a",
+      "locale": "es",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/es/western-2.webp",
+      "sha256": "c8a21b415c68030aa21f55cc2b037544802d17124fdb155c425df5acdc2e10e9",
+      "locale": "es",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/es/western-3.webp",
+      "sha256": "ef90d3aef04768016c58d5a210df5b9f74a4bd414e9d74b39efd1fe63cc817a3",
+      "locale": "es",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/es/western.pdf",
+      "sha256": "18da86cb48516da05da91b3e1d0ec4222715f8722812038a9561260003ea8d6b",
+      "locale": "es",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "reading-core/public/samples/ru/tarot-1.webp",
+      "sha256": "72e5a5525c33cdd96a39e6e8205af61a8ff91c67a9240c55c73702d90198eada",
+      "locale": "ru",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/ru/tarot-2.webp",
+      "sha256": "a8820eb5598899b69a1d2a2699bddc5fef0809ce81647e932afbc9515dd45621",
+      "locale": "ru",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/ru/tarot-3.webp",
+      "sha256": "4ec840d29631b15930f5de72fe0e391b3d08e8843f1c38603a1268531c69f5ff",
+      "locale": "ru",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/ru/tarot.pdf",
+      "sha256": "a13e172e8354e0bb7a4f26644c13aa7ba03529ce65844f31bf99335afeb0523b",
+      "locale": "ru",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "reading-core/public/samples/ru/vedic-1.webp",
+      "sha256": "018d0a36ae338b49970617c4d87772972576aac29b872e94e2571b4b8fb312d3",
+      "locale": "ru",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/ru/vedic-2.webp",
+      "sha256": "68edfd266cafc107cfaa7f05925f96c01452df39d0d5de746e7592886215e0cb",
+      "locale": "ru",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/ru/vedic-3.webp",
+      "sha256": "297ab3b8edd0c357a786dc11aa8d03d246b74b2a30aa32e8ec5b215aa47f262c",
+      "locale": "ru",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/ru/vedic.pdf",
+      "sha256": "dec567ad27adf79cb68a0fd8b05efbd49865d625f6344d405590baff96d7f6a6",
+      "locale": "ru",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "reading-core/public/samples/ru/western-1.webp",
+      "sha256": "9b5865b43c00019db66be8e6a741307b6f47dc00b80d71bfb073e5216af75539",
+      "locale": "ru",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/ru/western-2.webp",
+      "sha256": "3f7c4a218285cc64044c185a7aea1b84c616fc60a925529902f2f959a9511993",
+      "locale": "ru",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/ru/western-3.webp",
+      "sha256": "c418013b2ee9d7a3760fb816a4ab0701c146c59464f104d78a721acab6450148",
+      "locale": "ru",
+      "status": "pending derivative-image comparison",
+      "scope": "file/hash linked to PDF; webp equality and reading-size crops not certified"
+    },
+    {
+      "path": "reading-core/public/samples/ru/western.pdf",
+      "sha256": "2551f7e4a3824c743866803a492d70dd3080e83ca97fc5e3c25893d288d29afd",
+      "locale": "ru",
+      "status": "reviewed-with-findings",
+      "scope": "all pages text extracted and read; contact-sheet layout review for localized twelve; no independent chart recalculation"
+    },
+    {
+      "path": "server/free-preview-page.ts",
+      "sha256": "8318dbdb9c8f17b5fa507896220215050e3dea8c61e6364d3768fb4923eae0d0",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "server/full-report-content.ts",
+      "sha256": "e0480e9d4141961f49661fc4cf9cc3aec171c6a4e179ed0e0c3c16362cb49893",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "server/order-mail-copy.ts",
+      "sha256": "6f3b53ad878fd24aac28cf1ee819dd72dcf38b5f45fa8a016f8865bd5ddebb10",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "server/report-design.ts",
+      "sha256": "59e75a936ff937cec083a56552ecccd1c03b8cedde052e56ebad7de946565ca7",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "server/report-narrative-curated.ts",
+      "sha256": "6ca636beab447ca4b8b8e37b08b8cdcedc5578f2e1958c5260e6927aeab5a900",
+      "locale": "mixed/not-inferred",
+      "status": "reviewed-with-findings",
+      "scope": "assembly/prompt/static prose inspected; no customer-specific output generated or opened"
+    },
+    {
+      "path": "server/report-narrative.ts",
+      "sha256": "983f508473294cb1985a31fe5b486762a9d95ce751eb52be6b67e20a13406072",
+      "locale": "mixed/not-inferred",
+      "status": "reviewed-with-findings",
+      "scope": "assembly/prompt/static prose inspected; no customer-specific output generated or opened"
+    },
+    {
+      "path": "server/report-renderer.ts",
+      "sha256": "3ccc5edd9dbde9c60a48c8f5c63fbcebc0c3b1dc77f4210923ec31faf9306639",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "shared/i18n.ts",
+      "sha256": "1ccea3a79327481f27502e1997b5c64d3a4b257fd334544df72372ce77d77633",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "shared/numerology-reflection.ts",
+      "sha256": "fca1d21b2c4221a0392bc723aca73597464d34135cf28fca57dcfb5d11d851f9",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "shared/reading-guides.ts",
+      "sha256": "fd57885518083a248c8e3a31fc550b3a28e595fd467769c05a4a027d99a99525",
+      "locale": "mixed/not-inferred",
+      "status": "reviewed-with-findings",
+      "scope": "all three guide texts and shared notices in all four locales read"
+    },
+    {
+      "path": "shared/reading-products.ts",
+      "sha256": "19eabf26b6297a72411475b8374b2db699cdbc5c7574d6bba7d78d86de51772e",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    },
+    {
+      "path": "shared/vedic-labels.ts",
+      "sha256": "831935cedb59b817025644b8b51e55a2f42b467741696ac88b73d6823d00d147",
+      "locale": "mixed/not-inferred",
+      "status": "inventoried; rights and detailed visual/content review pending",
+      "scope": "file and hash inventory only"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import {registerAudienceCollection} from '../control-room';
 import{requestBoundaries}from'../request-boundaries';
 import{createRateLimit}from'../observability';
 import {registerReadingSite}from'../reading-site';
+import { registerDigitalShop } from '../digital-shop';
 import {registerReadingGuides} from '../reading-guides';
 import {startKnowledgeUpdates}from'../knowledge/updates';
 import { registerDirectPaymentRoutes, startDirectPaymentWorker } from "../direct-payment-routes";
@@ -95,6 +96,7 @@ async function startServer() {
   registerAudienceCollection(app);
   registerReadingGuides(app);
   registerReadingSite(app);
+  registerDigitalShop(app);
   registerCardSandboxRoutes(app);
   registerManualRiskPayRoutes(app);
   startOrderMailWorker();

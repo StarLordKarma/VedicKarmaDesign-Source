@@ -22,7 +22,9 @@ for lang in ['en','ru','es','de']:
   assert len(set(indices))==3,(kind,indices)
   w=PdfWriter()
   for i in indices:w.add_page(r.pages[i])
-  w.add_metadata({'/Title':f'Karma Life Design — {kind} — {lang} — fictional sample','/Subject':'Three selected pages from a fictional full report'})
+  meta={'en':('Fictional sample','Three selected pages from a fictional report'),'ru':('Вымышленный образец','Три выбранные страницы вымышленного отчёта'),'es':('Ejemplo ficticio','Tres páginas seleccionadas de un informe ficticio'),'de':('Fiktives Muster','Drei ausgewählte Seiten eines fiktiven Berichts')}
+  kind_labels={'en':{'western':'Western astrology','vedic':'Vedic astrology','tarot':'Tarot'},'ru':{'western':'Западная астрология','vedic':'Ведическая астрология','tarot':'Таро'},'es':{'western':'Astrología occidental','vedic':'Astrología védica','tarot':'Tarot'},'de':{'western':'Westliche Astrologie','vedic':'Vedische Astrologie','tarot':'Tarot'}}
+  w.add_metadata({'/Title':f'Karma Life Design — {kind_labels[lang][kind]} — {meta[lang][0]}','/Subject':meta[lang][1]})
   pdf=out/(kind+'.pdf')
   with pdf.open('wb')as f:w.write(f)
   doc=pdfium.PdfDocument(pdf);assert len(doc)==3

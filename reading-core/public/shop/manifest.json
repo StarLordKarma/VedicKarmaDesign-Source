@@ -1,0 +1,29 @@
+{
+  "id": "birth-chart-foundations",
+  "version": "1.0",
+  "releaseStatus": "approved",
+  "files": {
+    "en": {
+      "filename": "birth-chart-foundations-en.pdf",
+      "sha256": "423b44340334123cac7944420a52b40bb1391c35fb43dfca4fbe7277fe7065ce",
+      "bytes": 41648,
+      "pages": 4
+    },
+    "es": {
+      "filename": "birth-chart-foundations-es.pdf",
+      "sha256": "8f12d29e5db5595766483f967609a336589e78fd91ce114b1518561f9f8b6f29",
+      "bytes": 42699,
+      "pages": 4
+    },
+    "de": {
+      "filename": "birth-chart-foundations-de.pdf",
+      "sha256": "b5f30f2dbda1d1848d25338d8a9f37c6e8ae06bb1d7d5478d738bdb72d4dd277",
+      "bytes": 42215,
+      "pages": 4
+    }
+  },
+  "approvalEvidence": [
+    "docs/shop/release/EDITORIAL-QA.md",
+    "docs/shop/release/PDF-QA.md"
+  ]
+}

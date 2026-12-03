@@ -65,7 +65,7 @@ Notice an arrangement you continue mainly through pressure, habit or fear of los
 When an assumption is challenged, check what is still reliable before deciding what needs rebuilding.|The image does not establish that a crisis will happen.
 Hope becomes practical through something small you can do or receive today.|You do not need to feel optimistic all the time to move forward.
 Unclear messages can make imagined explanations feel convincing. Ask a direct question when it is appropriate.|A strong feeling does not confirm deception or a hidden threat.
-A good result deserves recognition. Name what worked so that you can use the lesson again.|Enjoyment can coexist with a realistic look at unfinished work.
+Which part of a task could you explain openly to someone who was not involved? Try a short account of your choices and invite one specific question.|The exercise is about clarity and feedback, not proof that everything is resolved.
 Returning to an old question with more experience can lead to a fairer answer.|Reviewing a decision does not require judging your whole life.
 A completed stage offers knowledge you can carry forward. Recognise the people and steps that helped.|Completion does not mean that everything must now be perfect.`),
 rank:rows(`A beginning is available, but its scale is still small. Name what would make it practical.|Do not confuse an opening with a guaranteed result.
@@ -151,7 +151,7 @@ major:rows(`Началу полезна небольшая проба: что б
 Если привычное объяснение перестало работать, сначала проверьте, на что ещё можно опереться.|Образ не устанавливает, что обязательно произойдёт кризис.
 Надежда становится ощутимее через небольшое действие или поддержку, которую можно принять сегодня.|Для движения вперёд не обязательно постоянно чувствовать оптимизм.
 Неясное сообщение может сделать придуманное объяснение убедительным. При возможности задайте прямой вопрос.|Сильное чувство не доказывает обман или скрытую угрозу.
-Хороший результат заслуживает признания. Назовите, что сработало, чтобы сохранить полезный опыт.|Радость совместима с вниманием к незавершённым делам.
+Какую часть задачи вы могли бы понятно объяснить человеку, который в ней не участвовал? Кратко опишите свои решения и предложите задать один конкретный вопрос.|Это упражнение на ясность и обратную связь, а не доказательство того, что все вопросы решены.
 Возвращение к старому вопросу с новым опытом помогает ответить справедливее.|Пересмотр решения не требует выносить приговор всей своей жизни.
 Завершённый этап даёт опыт для следующего. Заметьте людей и действия, которые помогли.|Завершённость не требует, чтобы всё стало идеальным.`),
 rank:rows(`Начало возможно, но его масштаб пока невелик. Назовите, что сделает его осуществимым.|Возможность ещё не гарантирует результат.
@@ -237,7 +237,7 @@ Observa un acuerdo que mantienes por presión, costumbre o miedo a perder aproba
 Si una suposición se cuestiona, comprueba primero qué sigue siendo fiable.|La imagen no establece que vaya a ocurrir una crisis.
 La esperanza se hace práctica con un gesto pequeño o con apoyo que puedes recibir hoy.|No necesitas sentir optimismo todo el tiempo para avanzar.
 Un mensaje confuso hace convincentes algunas historias imaginadas. Pregunta directamente si es adecuado.|Un sentimiento fuerte no prueba engaño ni amenaza oculta.
-Reconoce un buen resultado y nombra lo que funcionó para aprender de ello.|Disfrutar es compatible con atender lo pendiente.
+¿Qué parte de una tarea podrías explicar con claridad a alguien que no haya participado? Resume tus decisiones e invita a esa persona a formular una pregunta concreta.|El ejercicio busca claridad y comentarios útiles; no demuestra que todo esté resuelto.
 Volver a una pregunta con más experiencia permite una respuesta más justa.|Revisar una decisión no exige juzgar toda tu vida.
 Una etapa terminada deja experiencia para la siguiente. Reconoce personas y pasos que ayudaron.|Terminar no significa que todo deba ser perfecto.`),
 rank:rows(`Hay un comienzo posible, aún pequeño. Nombra qué lo haría práctico.|Una oportunidad no es un resultado garantizado.
@@ -323,7 +323,7 @@ Bemerken Sie Absprachen, die Sie aus Druck, Gewohnheit oder Angst vor Missbillig
 Wenn eine Annahme wankt, prüfen Sie zuerst, was weiterhin trägt.|Das Bild stellt keine bevorstehende Krise fest.
 Ein kleiner Schritt oder angenommene Hilfe machen Hoffnung greifbar.|Sie müssen nicht ständig zuversichtlich sein, um weiterzugehen.
 Unklare Nachrichten machen erfundene Erklärungen überzeugend. Fragen Sie direkt, wenn es passt.|Ein starkes Gefühl beweist keine Täuschung oder versteckte Gefahr.
-Erkennen Sie ein gutes Ergebnis und das an, was dazu beigetragen hat.|Freude und ein Blick auf offene Arbeit passen zusammen.
+Welchen Teil einer Aufgabe könnten Sie einer unbeteiligten Person verständlich erklären? Beschreiben Sie Ihre Entscheidungen kurz und bitten Sie um eine konkrete Rückfrage.|Die Übung dient der Klarheit und Rückmeldung; sie beweist nicht, dass alle Fragen gelöst sind.
 Mehr Erfahrung kann eine fairere Antwort auf eine alte Frage ermöglichen.|Eine Entscheidung zu prüfen verlangt kein Urteil über das ganze Leben.
 Eine abgeschlossene Phase bietet Erfahrung für die nächste. Würdigen Sie Hilfe und Schritte.|Abschluss bedeutet nicht, dass alles perfekt sein muss.`),
 rank:rows(`Ein kleiner Anfang ist möglich. Benennen Sie, was ihn machbar macht.|Eine Möglichkeit garantiert kein Ergebnis.

@@ -1,3 +1,5 @@
+import { publicShopUrl } from "../digital-shop-public";
+import { SHOP_LOCALES } from "../../shared/digital-shop";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import express from "express";
 import fs from "node:fs";
@@ -29,9 +31,10 @@ describe("public search metadata", () => {
   it("only advertises public canonical pages in the XML sitemap", () => {
     const document = new JSDOM(sitemapXml(), { contentType: "application/xml" }).window.document;
     const urls = [...document.querySelectorAll("loc")].map(el => el.textContent!);
-    expect(urls).toHaveLength(PUBLIC_PAGE_PATHS.length * SEO_LOCALES.length);
-    expect(new Set(urls).size).toBe(PUBLIC_PAGE_PATHS.length * SEO_LOCALES.length);
-    expect(urls).toEqual(PUBLIC_PAGE_PATHS.flatMap(p => SEO_LOCALES.map(l => publicPageUrl(p, l))));
+    expect(urls).toHaveLength(PUBLIC_PAGE_PATHS.length * SEO_LOCALES.length + SHOP_LOCALES.length);
+    expect(new Set(urls).size).toBe(PUBLIC_PAGE_PATHS.length * SEO_LOCALES.length + SHOP_LOCALES.length);
+    expect(urls).toEqual([...PUBLIC_PAGE_PATHS.flatMap(p => SEO_LOCALES.map(l => publicPageUrl(p, l))), ...SHOP_LOCALES.map(publicShopUrl)]);
+    expect(urls).not.toContain("https://karmalifedesign.com/shop?lang=ru");
     expect(urls.join(" ")).not.toMatch(/pay\/|status\/|admin|token|utm_/);
   });
   it.each(["/pay/private-order-token", "/status/private-access-token", "/admin/refunds", "/owner-login", "/not-a-page"])("does not expose private URLs in metadata for %s", url => {

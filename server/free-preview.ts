@@ -4,7 +4,6 @@ import express, {type Express} from 'express';
 import {z} from 'zod';
 import {localToUtc, validDate, positions, natal, dateInZone} from '../reading-core/engine/western.mjs';
 import {PREVIEW_COPY, PREVIEW_LANGUAGES} from '../reading-core/free-preview-copy.mjs';
-// @ts-expect-error Existing shared editorial module has no declaration file.
 import {KNOWLEDGE} from '../reading-core/locales/knowledge.mjs';
 import {renderFreePreview} from './free-preview-page';
 

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03",
+  "project": "StarLordKarma/VedicKarmaDesign",
+  "baseSha": "1fa065dcbcc4c8f0410affe7c999a7bf576d2f88",
+  "branch": "codex/digital-shop-mvp-2026-12-03",
+  "scope": [
+    "Western tropical",
+    "Vedic sidereal",
+    "EN",
+    "ES",
+    "DE"
+  ],
+  "phase": "public-release-sandbox-validated",
+  "deploymentAuthorized": true,
+  "livePaymentsAuthorized": false,
+  "catalogPublication": "draft-only, feature disabled by default",
+  "roles": {
+    "coordinator": "root",
+    "demand_platforms_payment_compliance": "platform_research",
+    "catalog_checkout": "catalog_engineer",
+    "editorial_jyotish_western_localization_ux_seo_pinterest": "editorial_localization",
+    "qa_red_team": "independent reviews by editorial_localization and platform_research; root test/build/browser integration"
+  },
+  "gates": {
+    "content": {
+      "status": "blocked",
+      "evidence": [],
+      "reviewer": null
+    },
+    "licenses": {
+      "status": "blocked",
+      "evidence": [],
+      "reviewer": null
+    },
+    "disclaimers": {
+      "status": "blocked",
+      "evidence": [],
+      "reviewer": null
+    },
+    "translations": {
+      "status": "blocked",
+      "evidence": [],
+      "reviewer": null
+    },
+    "merchantEligibility": {
+      "status": "blocked",
+      "evidence": [],
+      "reviewer": null
+    },
+    "payment": {
+      "status": "blocked",
+      "evidence": [],
+      "reviewer": null
+    },
+    "webhookAndFileEntitlement": {
+      "status": "blocked",
+      "evidence": [],
+      "reviewer": null
+    },
+    "publication": {
+      "status": "blocked",
+      "evidence": [],
+      "reviewer": null
+    }
+  },
+  "decisions": [
+    "No new payment or file delivery endpoint",
+    "Keep existing personalized readings and free funnel unchanged",
+    "No external listing without verified published offer",
+    "Public mirror must not receive private transcript",
+    "Both astrological traditions clearly labeled",
+    "Customer-facing AI labels are not added; mandatory platform disclosures or exceptions require verified compliant channel approval, never false human-origin claims."
+  ],
+  "evidence": {
+    "sourceChat": "6b0e633c-0008-83ed-a865-4caf87f0ad8d",
+    "projectHistory": "01a236a8-4b0c-7760-9215-c6737c51aef3",
+    "mainConfirmed": "GitHub MCP search_commits and git fetch",
+    "production": "Public EN free-reading and ES Vedic/Western tabs observed in browser; no live payment performed",
+    "reportedApprovals": "User reports platform-specific consent; narrow connected Gmail search returned no matches. Not independently verified; no inference that permission does not exist.",
+    "release": "docs/shop/release/RELEASE.md; explicit owner request 2026-12-03"
+  },
+  "blockers": [
+    "No reviewed static product files or translations",
+    "No confirmed merchant/channel/payout arrangement",
+    "No accepted payment or static entitlement pipeline",
+    "No owner publication approval",
+    "Existing public-content findings require separate corrections; generated/private customer outputs outside audit scope"
+  ],
+  "reportedApprovals": {
+    "status": "user-attested-not-document-verified",
+    "scope": "User reports platform-specific consent for placement without AI labels. No written evidence inspected; not a clearance of channel gates."
+  },
+  "verification": {
+    "types": "pass",
+    "fullTestsPassed": 757,
+    "conditionalTestsSkipped": 27,
+    "build": "pass",
+    "pdfPagesVisuallyReviewed": 51,
+    "pdfReadOnlyAcceptance": "15 PDFs /48pages PASS; legacy3 separately reviewed",
+    "browser": "7 new scenarios passed; manual EN/DE desktop; DE word-fit desktop/mobile verified",
+    "github": "pending",
+    "live": "pending"
+  },
+  "catalog": {
+    "total": 12,
+    "western": 5,
+    "vedic": 6,
+    "journal": 1,
+    "localizedDetailPages": 36
+  },
+  "branchAudit": {
+    "checkedAt": "2026-12-03",
+    "method": "GitHub MCP search_branches + local git status",
+    "remoteBranchesObserved": 13,
+    "existingWorkIncludes": [
+      "riskpay-card-payments-2026-11-03",
+      "order-mail-schedule-2026-11-05",
+      "free-preview-2026-11-14",
+      "complete-dependency-security-2026-12-02",
+      "localized-form-hints-2026-12-03"
+    ],
+    "base": "main 1fa065d",
+    "originalCheckout": "dirty codex/control-room-2026-10-26 preserved",
+    "shopBranch": "separate codex/digital-shop-mvp-2026-12-03; commit/push/PR receipt recorded in final delivery report"
+  },
+  "contentAudit": {
+    "inventoryFiles": 129,
+    "publicPdfsRead": 13,
+    "publicPdfPagesRead": 39,
+    "exportedStringsScanned": 2780,
+    "moduleLocaleRecords": 24,
+    "findings": "8 corrected within the bounded reviewed paths; historical/private materials retain separate review scope",
+    "status": "reviewed-with-findings; correction queue open",
+    "privateCustomerReports": "not accessed",
+    "imageRights": "not certified"
+  },
+  "publicScope": {
+    "locales": [
+      "en",
+      "es",
+      "de"
+    ],
+    "guide": "birth-chart-foundations 1.0, four pages each; approved manifest",
+    "existingPersonalizedReadings": "links only, checkout unchanged",
+    "draftProducts": "12 hidden, no sale/download"
+  }
+}

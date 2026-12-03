@@ -1,3 +1,5 @@
+import { digitalShopEnabled, publicShopUrl } from "../digital-shop-public";
+import { SHOP_LOCALES } from "../../shared/digital-shop";
 import type { Express, RequestHandler } from "express";
 import { isPublicPage, pageMetadata, publicPageUrl, publicStructuredData, PUBLIC_PAGE_PATHS, SEO_LOCALES, seoCopy, seoLocale, SITE_ORIGIN, SOCIAL_IMAGE, type SeoLocale } from "../../shared/seo";
 
@@ -9,7 +11,8 @@ export const searchIndexingHeaders: RequestHandler = (req, res, next) => {
   next();
 };
 export function sitemapXml() {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PUBLIC_PAGE_PATHS.flatMap(path => SEO_LOCALES.map(locale => `<url><loc>${escapeHtml(publicPageUrl(path, locale))}</loc></url>`)).join("\n")}\n</urlset>\n`;
+  const shop = digitalShopEnabled() ? SHOP_LOCALES.map(locale => `<url><loc>${escapeHtml(publicShopUrl(locale))}</loc></url>`).join("\n") : "";
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PUBLIC_PAGE_PATHS.flatMap(path => SEO_LOCALES.map(locale => `<url><loc>${escapeHtml(publicPageUrl(path, locale))}</loc></url>`)).join("\n")}\n${shop}\n</urlset>\n`;
 }
 export function registerSearchRoutes(app: Express) {
   app.get("/robots.txt", (_req, res) => {

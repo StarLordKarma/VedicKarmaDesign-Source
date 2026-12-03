@@ -61,9 +61,9 @@ export const SITE={
       ],
       [
         "Your month ahead",
-        "A calendar-month overview with important periods and room to plan.",
+        "A calendar-month overview arranged into four planning windows, with dated chart events where available.",
         [
-          "Four periods with clear themes",
+          "Four planning windows with reflection themes",
           "Relationships, work and personal priorities",
           "An illustrated report with explanations"
         ]
@@ -122,7 +122,7 @@ export const SITE={
       ],
       [
         "Who is responsible for these materials?",
-        "Each section is guided by specialists in its own field: Vedic astrology, Western astrology or Tarot."
+        "Karma Life Design publishes these materials. Readings combine calculated data where applicable with symbolic explanations and reflection prompts. They are not a one-to-one professional consultation."
       ],
       [
         "How long is a report?",
@@ -184,9 +184,9 @@ export const SITE={
     ],
     "launch": {
       "expert": [
-        "This section is guided by specialists in Vedic astrology.",
-        "This section is guided by specialists in Western astrology.",
-        "This section is guided by Tarot specialists."
+        "Vedic astrology: sidereal chart positions and symbolic reflection.",
+        "Western astrology: tropical chart positions and reflection questions.",
+        "Tarot: card symbolism and questions for personal reflection."
       ],
       "share": "An illustrated PDF to keep and share with family, friends, your partner or spouse — whenever you choose.",
       "name": "Your name",
@@ -197,7 +197,7 @@ export const SITE={
       "buy": "Continue to payment",
       "safe": "Your PDF will be sent to your email after payment is confirmed. Keep your private order link.",
       "question": "Who is responsible for these materials?",
-      "answer": "Each section is guided by specialists in its own field: Vedic astrology, Western astrology or Tarot.",
+      "answer": "Karma Life Design publishes these materials. Readings combine calculated data where applicable with symbolic explanations and reflection prompts. They are not a one-to-one professional consultation.",
       "privacy": "Privacy",
       "refunds": "Refunds",
       "owner": "Owner access"
@@ -265,9 +265,9 @@ export const SITE={
       ],
       [
         "Ваш прогноз на месяц",
-        "Обзор календарного месяца с важными периодами и пространством для планирования.",
+        "Обзор календарного месяца в четырёх интервалах для планирования, с датированными событиями карты при их наличии.",
         [
-          "Четыре периода с понятными темами",
+          "Четыре интервала для планирования и размышления",
           "Отношения, дела и личные приоритеты",
           "Иллюстрированный отчёт с пояснениями"
         ]
@@ -326,7 +326,7 @@ export const SITE={
       ],
       [
         "Кто отвечает за материалы?",
-        "За каждый раздел отвечают специалисты своего направления: ведической астрологии, западной астрологии или Таро."
+        "Материалы публикует Karma Life Design. Разборы объединяют расчётные данные, где они применимы, с символическими пояснениями и вопросами для размышления. Это не индивидуальная профессиональная консультация."
       ],
       [
         "Какого объёма будет отчёт?",
@@ -388,9 +388,9 @@ export const SITE={
     ],
     "launch": {
       "expert": [
-        "За материалы этого раздела отвечают специалисты по ведической астрологии.",
-        "За материалы этого раздела отвечают специалисты по западной астрологии.",
-        "За материалы этого раздела отвечают специалисты по Таро."
+        "Ведическая астрология: сидерические положения и символическое осмысление.",
+        "Западная астрология: тропические положения и вопросы для размышления.",
+        "Таро: символика карт и вопросы для самостоятельного осмысления."
       ],
       "share": "Красочный PDF, который приятно сохранить и показать семье, друзьям, партнёру или супругу — если вы сами захотите им поделиться.",
       "name": "Ваше имя",
@@ -401,7 +401,7 @@ export const SITE={
       "buy": "Перейти к оплате",
       "safe": "После подтверждения оплаты отчёт будет отправлен на ваш email. Сохраните личную ссылку заказа.",
       "question": "Кто отвечает за материалы?",
-      "answer": "За каждый раздел отвечают специалисты своего направления: ведической астрологии, западной астрологии или Таро.",
+      "answer": "Материалы публикует Karma Life Design. Разборы объединяют расчётные данные, где они применимы, с символическими пояснениями и вопросами для размышления. Это не индивидуальная профессиональная консультация.",
       "privacy": "Конфиденциальность",
       "refunds": "Возвраты",
       "owner": "Вход владельца"
@@ -469,9 +469,9 @@ export const SITE={
       ],
       [
         "Tu mes por delante",
-        "Una visión del mes natural con periodos importantes y espacio para planificar.",
+        "Una visión del mes natural organizada en cuatro intervalos de planificación, con eventos de la carta fechados cuando los haya.",
         [
-          "Cuatro periodos con temas claros",
+          "Cuatro intervalos para planificar y reflexionar",
           "Relaciones, trabajo y prioridades personales",
           "Un informe ilustrado con explicaciones"
         ]
@@ -530,7 +530,7 @@ export const SITE={
       ],
       [
         "¿Quién es responsable de los materiales?",
-        "Cada sección está a cargo de especialistas de su área: astrología védica, astrología occidental o Tarot."
+        "Karma Life Design publica estos materiales. Las lecturas combinan datos calculados, cuando corresponden, con explicaciones simbólicas y preguntas de reflexión. No son una consulta profesional individual."
       ],
       [
         "¿Cuánto ocupa un informe?",
@@ -592,9 +592,9 @@ export const SITE={
     ],
     "launch": {
       "expert": [
-        "Los materiales de esta sección están a cargo de especialistas en astrología védica.",
-        "Los materiales de esta sección están a cargo de especialistas en astrología occidental.",
-        "Los materiales de esta sección están a cargo de especialistas en Tarot."
+        "Astrología védica: posiciones siderales y reflexión simbólica.",
+        "Astrología occidental: posiciones tropicales y preguntas para reflexionar.",
+        "Tarot: simbolismo de las cartas y preguntas para la reflexión personal."
       ],
       "share": "Un PDF ilustrado que puedes guardar y compartir con familiares, amigos, tu pareja o cónyuge, si así lo deseas.",
       "name": "Tu nombre",
@@ -605,7 +605,7 @@ export const SITE={
       "buy": "Continuar al pago",
       "safe": "El informe se enviará a tu email tras confirmar el pago. Guarda el enlace privado de tu pedido.",
       "question": "¿Quién es responsable de los materiales?",
-      "answer": "Cada sección está a cargo de especialistas de su área: astrología védica, astrología occidental o Tarot.",
+      "answer": "Karma Life Design publica estos materiales. Las lecturas combinan datos calculados, cuando corresponden, con explicaciones simbólicas y preguntas de reflexión. No son una consulta profesional individual.",
       "privacy": "Privacidad",
       "refunds": "Reembolsos",
       "owner": "Acceso del propietario"
@@ -673,9 +673,9 @@ export const SITE={
       ],
       [
         "Ihr Monat im Überblick",
-        "Ein Kalendermonat mit wichtigen Abschnitten und Raum zum Planen.",
+        "Ein Kalendermonat mit vier Planungsabschnitten und datierten Horoskopereignissen, sofern vorhanden.",
         [
-          "Vier Abschnitte mit klaren Themen",
+          "Vier Abschnitte zum Planen und Reflektieren",
           "Beziehungen, Arbeit und persönliche Prioritäten",
           "Ein illustrierter Bericht mit Erklärungen"
         ]
@@ -734,7 +734,7 @@ export const SITE={
       ],
       [
         "Wer ist für die Inhalte verantwortlich?",
-        "Für jeden Bereich sind Fachleute des jeweiligen Gebiets verantwortlich: vedische Astrologie, westliche Astrologie oder Tarot."
+        "Karma Life Design veröffentlicht diese Materialien. Die Deutungen verbinden gegebenenfalls berechnete Daten mit symbolischen Erläuterungen und Reflexionsfragen. Sie sind keine persönliche Fachberatung."
       ],
       [
         "Wie lang ist ein Bericht?",
@@ -796,9 +796,9 @@ export const SITE={
     ],
     "launch": {
       "expert": [
-        "Für die Inhalte dieses Bereichs sind Fachleute für vedische Astrologie verantwortlich.",
-        "Für die Inhalte dieses Bereichs sind Fachleute für westliche Astrologie verantwortlich.",
-        "Für die Inhalte dieses Bereichs sind Fachleute für Tarot verantwortlich."
+        "Vedische Astrologie: siderische Positionen und symbolische Reflexion.",
+        "Westliche Astrologie: tropische Positionen und Fragen zur Reflexion.",
+        "Tarot: Kartensymbolik und Fragen zur persönlichen Reflexion."
       ],
       "share": "Ein illustriertes PDF zum Aufbewahren und Teilen mit Familie, Freunden, Partner oder Ehepartner — wenn Sie es möchten.",
       "name": "Ihr Name",
@@ -809,7 +809,7 @@ export const SITE={
       "buy": "Weiter zur Zahlung",
       "safe": "Nach Bestätigung der Zahlung wird Ihr Bericht per E-Mail versandt. Bewahren Sie Ihren privaten Bestelllink auf.",
       "question": "Wer ist für die Inhalte verantwortlich?",
-      "answer": "Für jeden Bereich sind Fachleute des jeweiligen Gebiets verantwortlich: vedische Astrologie, westliche Astrologie oder Tarot.",
+      "answer": "Karma Life Design veröffentlicht diese Materialien. Die Deutungen verbinden gegebenenfalls berechnete Daten mit symbolischen Erläuterungen und Reflexionsfragen. Sie sind keine persönliche Fachberatung.",
       "privacy": "Datenschutz",
       "refunds": "Erstattungen",
       "owner": "Zugang für den Inhaber"

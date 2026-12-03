@@ -15,9 +15,14 @@ describe("safe narrative recovery", () => {
     expect(narrative.sections[3].paragraphs[0]).toContain("Swati");
     expect(() => assertAutomaticReportQuality({ factsJson: JSON.stringify(facts), narrativeJson: JSON.stringify(narrative), locale })).not.toThrow();
   });
+  it("changes explanatory context as well as chart labels for different charts", () => {
+    const other = calculateVedicSnapshot({localDate:"1990-04-12", localTime:"14:30", timeZoneOffsetMinutes:120, latitude:52.52, longitude:13.405});
+    const first = buildCuratedNarrative(facts,"en"), second = buildCuratedNarrative(other,"en");
+    expect(first.sections[3].paragraphs[0].split(". ").slice(1).join(". ")).not.toBe(second.sections[3].paragraphs[0].split(". ").slice(1).join(". "));
+  });
   it("uses the curated source after invalid or unavailable AI, and records the source honestly", async () => {
     vi.mocked(generateNarrativeDraft).mockRejectedValue(new Error("invalid AI draft"));
-    const result = await generateProductionNarrative({ facts, locale: "ru" }); expect(result.usedFallback).toBe(true); expect(result.modelVersion).toBe("curated-vedic-v1");
+    const result = await generateProductionNarrative({ facts, locale: "ru" }); expect(result.usedFallback).toBe(true); expect(result.modelVersion).toBe("curated-vedic-v2");
   });
   it("can fail closed for an operator who disables fallback and never invents missing chart facts", async () => {
     vi.stubEnv("REPORT_ALLOW_CURATED_FALLBACK", "false"); vi.mocked(generateNarrativeDraft).mockRejectedValue(new Error("model unavailable")); await expect(generateProductionNarrative({ facts, locale: "en" })).rejects.toThrow("model unavailable");

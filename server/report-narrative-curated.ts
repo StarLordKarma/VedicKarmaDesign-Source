@@ -1,3 +1,5 @@
+import { KNOWLEDGE } from "../reading-core/locales/knowledge.mjs";
+import { VEDIC_EDITORIAL } from "../reading-core/locales/vedic-editorial.mjs";
 import { SIGN_LABELS, NAKSHATRA_LABELS, PLANET_LABELS } from "../shared/vedic-labels";
 import { validateNarrativeDraft, generateNarrativeDraft } from "./report-narrative";
 type Locale = "ru" | "en" | "de" | "es";
@@ -69,8 +71,11 @@ export function buildCuratedNarrative(facts: any, locale: Locale) {
     `${c.period}: ${PLANET_LABELS[locale][PLANET_LABELS.en.indexOf(first.lord)] || first.lord}, ${String(first.startUtc).slice(0, 10)} → ${String(first.endUtc).slice(0, 10)}.`,
     `${c.asc}: ${SIGN_LABELS[locale][facts.ascendant.sign]}; ${planet("Mercury")}.`,
   ];
+  // Chart-dependent context complements the reusable learning exercises.
+  const k = KNOWLEDGE[locale], v = VEDIC_EDITORIAL[locale];
+  const contextual = [k.styles[facts.ascendant.sign][1], k.styles[planets[index("Mercury")].sign][1], k.styles[planets[index("Venus")].sign][1], v.nakshatra[moon.nakshatra], v.plain[2], k.styles[facts.ascendant.sign][2]];
   const refs = [["ascendant.sign"], [`planets[${index("Mercury")}].sign`], [`planets[${index("Venus")}].sign`, `planets[${index("Moon")}].sign`], [`planets[${index("Moon")}].nakshatra`], ["vimshottari.periods[0].startUtc"], ["ascendant.sign"]];
-  return validateNarrativeDraft({ schemaVersion: "vedic-narrative.v1", locale, modelVersion: "curated-vedic-v1", promptVersion: "report-narrative-v1", disclaimerKey: "interpretive-practice", sections: names.map((sectionKey, i) => ({ sectionKey, title: c.titles[i], paragraphs: [`${prefixes[i]} ${c.paragraphs[i][0]}`, c.paragraphs[i][1]], factRefs: refs[i], warnings: [] })) }, facts);
+  return validateNarrativeDraft({ schemaVersion: "vedic-narrative.v1", locale, modelVersion: "curated-vedic-v2", promptVersion: "report-narrative-v1", disclaimerKey: "interpretive-practice", sections: names.map((sectionKey, i) => ({ sectionKey, title: c.titles[i], paragraphs: [`${prefixes[i]} ${contextual[i]} ${c.paragraphs[i][0]}`, c.paragraphs[i][1]], factRefs: refs[i], warnings: [] })) }, facts);
 }
 export async function generateProductionNarrative(input: Parameters<typeof generateNarrativeDraft>[0]) {
   if (process.env.REPORT_NARRATIVE_MODE === "curated") return { ...buildCuratedNarrative(input.facts, input.locale), usedFallback: false };
