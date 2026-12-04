@@ -18,7 +18,7 @@ if not regular:raise RuntimeError('A licensed Unicode font is required')
 pdfmetrics.registerFont(TTFont('Guide',str(regular)))
 out=root/'reading-core/public/shop';out.mkdir(parents=True,exist_ok=True)
 manifest={'id':source['id'],'version':source['version'],'releaseStatus':'pending-review','files':{}}
-for lang in ['en','es','de']:
+for lang in ['en','es','de','ru']:
  d=source[lang];filename=f'birth-chart-foundations-{lang}.pdf';path=out/filename
  c=canvas.Canvas(str(path),pagesize=(595.28,841.89),pageCompression=1,invariant=1)
  c.setTitle(d['title']);c.setAuthor('Karma Life Design');c.setSubject(d['subtitle']);c.setCreator('Karma Life Design publishing');c._doc.Catalog.Lang=PDFString(lang)

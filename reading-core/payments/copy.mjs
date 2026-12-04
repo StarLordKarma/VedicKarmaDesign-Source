@@ -447,3 +447,11 @@ const reserveLabels = {
 };
 for (const lang of Object.keys(reserveLabels))
   Object.assign(CARD_COPY[lang], reserveLabels[lang]);
+
+// Unavailable option only. This copy does not enable a PayPal integration.
+for (const [locale, pending] of Object.entries({
+  en: "Setup pending · PayPal is not available for payment",
+  ru: "Подключение не завершено · оплата PayPal недоступна",
+  es: "Configuración pendiente · PayPal no está disponible para pagar",
+  de: "Einrichtung ausstehend · Zahlung mit PayPal nicht verfügbar",
+})) CARD_COPY[locale].paypalPending = pending;

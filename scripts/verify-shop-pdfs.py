@@ -30,7 +30,7 @@ def contains(text, phrase, label):
 
 def check_guides():
     source = json.loads((ROOT / "reading-core/content/birth-chart-foundations.json").read_text())
-    for locale in ("en", "es", "de"):
+    for locale in ("en", "ru", "es", "de"):
         relative = f"reading-core/public/shop/birth-chart-foundations-{locale}.pdf"
         reader = PdfReader(ROOT / relative, strict=True)
         require(len(reader.pages) == 4, f"{relative}: expected four complete pages")
@@ -114,4 +114,4 @@ def check_samples():
 if __name__ == "__main__":
     check_guides()
     check_samples()
-    print("PASS 15 PDFs / 48 pages. Visual layout approval is recorded separately in docs/shop/release/PDF-QA.md.")
+    print("PASS 16 PDFs / 52 pages. Visual layout approval is recorded separately in docs/shop/release/PDF-QA.md.")

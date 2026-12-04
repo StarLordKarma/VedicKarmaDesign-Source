@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const locales = ["en", "es", "de"] as const;
+const locales = ["en", "ru", "es", "de"] as const;
 const guideId = "birth-chart-foundations";
 for (const locale of locales) {
   test(`public shop and exact free PDF release (${locale})`, async ({ page }) => {
@@ -11,7 +11,7 @@ for (const locale of locales) {
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     await expect(page.locator("h1")).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://karmalifedesign.com/shop${locale === "en" ? "" : `?lang=${locale}`}`);
-    await expect(page.locator('link[hreflang="ru"]')).toHaveCount(0);
+    await expect(page.locator('link[hreflang="ru"]')).toHaveAttribute("href", "https://karmalifedesign.com/shop?lang=ru");
     await expect(page.locator('a[href*="/shop/preview"],form,input,button,iframe')).toHaveCount(0);
     await expect(page.locator(`a[href="/free-reading?lang=${locale}"]`)).toBeVisible();
     const guide = page.locator(`a[href="/shop/download/${guideId}?lang=${locale}"]`);
@@ -53,6 +53,20 @@ test("public shop hides drafts, private files and nonexistent listing links", as
   for (const url of ["/shop/grahas?lang=en", "/shop/download/grahas?lang=en", "/shop/preview?lang=en", "/shop/assets/manifest.json", "/shop/download/%2e%2e%2f.env", "/shop/not-a-product"]) {
     expect((await request.get(url)).status()).toBe(404);
   }
-  expect((await request.get("/shop?lang=ru")).status()).toBe(400);
-  expect((await request.get(`/shop/download/${guideId}?lang=ru`)).status()).toBe(400);
+  expect((await request.get("/shop?lang=fr")).status()).toBe(400);
+  expect((await request.get(`/shop/download/${guideId}?lang=fr`)).status()).toBe(400);
 });
+
+for (const locale of locales) {
+  test(`PayPal remains unavailable and audio drafts stay hidden (${locale})`, async ({ page, request }) => {
+    await page.goto(`/?lang=${locale}`);
+    await page.locator('[data-product]:visible').first().click();
+    const pending = page.locator('#paypal-payment-unavailable input');
+    await expect(pending).toBeDisabled();
+    await expect(pending).not.toHaveAttribute('name', 'payment-method');
+    await expect(page.locator('#paypal-setup-pending')).toBeVisible();
+    expect((await request.get(`/shop/audiobooks?lang=${locale}`)).status()).toBe(404);
+    await page.goto(`/shop?lang=${locale}`);
+    await expect(page.locator('a[href*="/shop/audiobooks"]')).toHaveCount(0);
+  });
+}

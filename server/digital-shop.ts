@@ -1,5 +1,6 @@
+import { registerAudioShop } from "./digital-shop-audio";
 import type { Express, Request, Response } from "express";
-import { digitalShopEnabled, GUIDE_ID, releasedShopGuide, renderPublicDigitalShop } from "./digital-shop-public";
+import { digitalShopEnabled, GUIDE_ID, releasedShopGuide, renderPublicDigitalShop, publicShopLocale, type PublicShopLocale } from "./digital-shop-public";
 import { resolve } from "node:path";
 import { DIGITAL_PRODUCTS, shopLocale, type DigitalProduct, type ShopLocale, SHOP_TRADITIONS, SHOP_LOCALES } from "../shared/digital-shop";
 
@@ -46,12 +47,12 @@ export function registerDigitalShop(app: Express, options: { loadGuide?: typeof 
     if (!digitalShopPreviewEnabled()) { notFound(res); return; }
     next();
   };
-  const localeOf = (req: Request, res: Response) => {
-    const locale = shopLocale(req.query.lang);
-    if (!locale) res.status(400).set("X-Robots-Tag", "noindex, nofollow").type("text").send("Supported languages: en, es, de");
+  const localeOf = (req: Request, res: Response, preview = false) => {
+    const locale = preview ? shopLocale(req.query.lang) : publicShopLocale(req.query.lang);
+    if (!locale) res.status(400).set("X-Robots-Tag", "noindex, nofollow").type("text").send("Supported languages: en, ru, es, de");
     return locale;
   };
-  const htmlHeaders = (res: Response, locale: ShopLocale) => res.set({ "Content-Language": locale, "Cache-Control": "no-store", "Content-Security-Policy": "default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" });
+  const htmlHeaders = (res: Response, locale: PublicShopLocale) => res.set({ "Content-Language": locale, "Cache-Control": "no-store", "Content-Security-Policy": "default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" });
   app.get("/shop/assets/shop.css", (_req, res) => {
     if (!digitalShopEnabled() && !digitalShopPreviewEnabled()) { notFound(res); return; }
     res.type("css").set("X-Content-Type-Options", "nosniff").sendFile(resolve("reading-core/shop.css"));
@@ -69,7 +70,7 @@ export function registerDigitalShop(app: Express, options: { loadGuide?: typeof 
     res.set({ "Content-Language": locale, "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${guide.filename}"`, "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex, nofollow" }).send(guide.bytes);
   });
   const previewPage = (req: Request, res: Response) => {
-    const locale = localeOf(req, res);
+    const locale = localeOf(req, res, true) as ShopLocale | null;
     if (!locale) return;
     const product = req.params.slug ? DIGITAL_PRODUCTS.find(item => item.id === req.params.slug) : undefined;
     if (req.params.slug && !product) { notFound(res); return; }
@@ -77,6 +78,7 @@ export function registerDigitalShop(app: Express, options: { loadGuide?: typeof 
   };
   app.get("/shop/preview", previewGuard, previewPage);
   app.get("/shop/preview/:slug", previewGuard, previewPage);
+  registerAudioShop(app);
   // Unknown products, draft slugs, private files and writes never reach the legacy SPA.
   app.use("/shop", (_req, res) => { res.set("Cache-Control", "no-store"); notFound(res); });
 }

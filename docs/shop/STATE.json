@@ -1,20 +1,21 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "project": "StarLordKarma/VedicKarmaDesign",
-  "baseSha": "1fa065dcbcc4c8f0410affe7c999a7bf576d2f88",
-  "branch": "codex/digital-shop-mvp-2026-12-03",
+  "baseSha": "e95fbbfd49f01f44afa2e6339e4e4d1dc901daf1",
+  "branch": "codex/audiobook-shop-2026-12-04",
   "scope": [
     "Western tropical",
     "Vedic sidereal",
+    "RU",
+    "DE",
     "EN",
-    "ES",
-    "DE"
+    "ES"
   ],
-  "phase": "public-release-sandbox-validated",
+  "phase": "four-language-extension-sandbox-validated",
   "deploymentAuthorized": true,
   "livePaymentsAuthorized": false,
-  "catalogPublication": "draft-only, feature disabled by default",
+  "catalogPublication": "Approved free guide published EN/ES/DE; RU extension under review. Paid draft catalog and audiobooks unavailable.",
   "roles": {
     "coordinator": "root",
     "demand_platforms_payment_compliance": "platform_research",
@@ -81,11 +82,11 @@
     "release": "docs/shop/release/RELEASE.md; explicit owner request 2026-12-03"
   },
   "blockers": [
-    "No reviewed static product files or translations",
-    "No confirmed merchant/channel/payout arrangement",
-    "No accepted payment or static entitlement pipeline",
-    "No owner publication approval",
-    "Existing public-content findings require separate corrections; generated/private customer outputs outside audit scope"
+    "New four-language extension awaits GitHub CI and deployment verification",
+    "Paid static products/audio require actual cleared files, approved payment and private delivery",
+    "PayPal recipient/channel eligibility not supplied or approved; disabled UI placeholder only",
+    "Actual merchant identity and applicable-law/legal terms require verification before new paid checkout",
+    "Human recording rights, territories and audio-quality review incomplete; ES/RU recordings not established"
   ],
   "reportedApprovals": {
     "status": "user-attested-not-document-verified",
@@ -93,14 +94,14 @@
   },
   "verification": {
     "types": "pass",
-    "fullTestsPassed": 757,
+    "fullTestsPassed": 781,
     "conditionalTestsSkipped": 27,
     "build": "pass",
     "pdfPagesVisuallyReviewed": 51,
-    "pdfReadOnlyAcceptance": "15 PDFs /48pages PASS; legacy3 separately reviewed",
-    "browser": "7 new scenarios passed; manual EN/DE desktop; DE word-fit desktop/mobile verified",
-    "github": "pending",
-    "live": "pending"
+    "pdfReadOnlyAcceptance": "16 PDFs /52pages pass; new RU4pages independently visually reviewed",
+    "browser": "13 new scenarios passed in isolated server; no real checkout",
+    "github": "PR9 and PR10 merged after green branch/PR checks",
+    "live": "35/35 read-only checks passed 2026-12-04; new extension not deployed"
   },
   "catalog": {
     "total": 12,
@@ -131,7 +132,7 @@
     "exportedStringsScanned": 2780,
     "moduleLocaleRecords": 24,
     "findings": "8 corrected within the bounded reviewed paths; historical/private materials retain separate review scope",
-    "status": "reviewed-with-findings; correction queue open",
+    "status": "8 bounded public findings corrected and published; new work under review",
     "privateCustomerReports": "not accessed",
     "imageRights": "not certified"
   },
@@ -143,6 +144,44 @@
     ],
     "guide": "birth-chart-foundations 1.0, four pages each; approved manifest",
     "existingPersonalizedReadings": "links only, checkout unchanged",
-    "draftProducts": "12 hidden, no sale/download"
+    "draftProducts": "12 hidden, no sale/download",
+    "candidateLocales": [
+      "en",
+      "ru",
+      "es",
+      "de"
+    ],
+    "candidateGuide": "birth-chart-foundations 1.0; four pages each; all four files approved; RU independent review docs/audiobooks/QA.md"
+  },
+  "languageContract": "docs/shop/LANGUAGE-POLICY.md",
+  "automation": {
+    "id": "karma-life-design",
+    "status": "ACTIVE",
+    "schedule": "Every other Friday at 10:00 Europe/Moscow",
+    "scope": "Existing approved storefront; actual aggregate evidence; no price/payment/legal changes"
+  },
+  "releaseHistory": [
+    {
+      "pr": 9,
+      "sha": "e95fbbfd49f01f44afa2e6339e4e4d1dc901daf1",
+      "status": "published and 35 live checks passed"
+    },
+    {
+      "pr": 10,
+      "sha": "530d78e7044ef525aa982fafb2222b11ac1d870c",
+      "status": "merged and deployed; all8 home/free-reading localized HTML use content-versioned sample links; source mirror confirmation pending"
+    }
+  ],
+  "audio": {
+    "productsReleased": 0,
+    "humanRecordingCandidates": 6,
+    "proposedPricesUSD": [
+      2.99,
+      2.99,
+      4.49,
+      3.99
+    ],
+    "pricesLive": false,
+    "research": "docs/audiobooks/RESEARCH-RIGHTS-PRICES.md"
   }
 }

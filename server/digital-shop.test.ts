@@ -46,7 +46,7 @@ describe("digital shop boundary", () => {
   });
   it("rejects unsupported, ambiguous and hostile language inputs", async () => {
     vi.stubEnv("DIGITAL_SHOP_PREVIEW_ENABLED", "true");
-    for (const query of ["lang=ru", "lang=en&lang=es", "lang=%3Cscript%3E", "lang[0]=en"]) {
+    for (const query of ["lang=fr", "lang=en&lang=es", "lang=%3Cscript%3E", "lang[0]=en"]) {
       expect((await fetch(`${base}/shop?${query}`)).status).toBe(400);
     }
     expect((await fetch(base + "/shop")).headers.get("Content-Language")).toBe("en");

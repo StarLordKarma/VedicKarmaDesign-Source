@@ -20,10 +20,12 @@
       "sha256": "b5f30f2dbda1d1848d25338d8a9f37c6e8ae06bb1d7d5478d738bdb72d4dd277",
       "bytes": 42215,
       "pages": 4
+    },
+    "ru": {
+      "filename": "birth-chart-foundations-ru.pdf",
+      "sha256": "d97b7e6072281d2ca665f8fdd9d48952ec3e290a678ed9c78c1adf6a6b02bb65",
+      "bytes": 53152,
+      "pages": 4
     }
-  },
-  "approvalEvidence": [
-    "docs/shop/release/EDITORIAL-QA.md",
-    "docs/shop/release/PDF-QA.md"
-  ]
+  }
 }
