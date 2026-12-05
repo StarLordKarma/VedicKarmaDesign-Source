@@ -1,3 +1,5 @@
+import { registerShopRoutes } from "../shop-routes";
+import { startShopWorker } from "../shop-delivery";
 import {registerOrderMailRoutes} from '../order-mail-routes';
 import {startOrderMailWorker} from '../order-mail-flow';
 import { registerManualRiskPayRoutes } from '../payments/riskpay-manual-routes';
@@ -96,7 +98,9 @@ async function startServer() {
   registerAudienceCollection(app);
   registerReadingGuides(app);
   registerReadingSite(app);
+  registerShopRoutes(app);
   registerDigitalShop(app);
+  startShopWorker();
   registerCardSandboxRoutes(app);
   registerManualRiskPayRoutes(app);
   startOrderMailWorker();

@@ -1,4 +1,4 @@
-export const SHOP_LOCALES = ["en", "es", "de"] as const;
+export const SHOP_LOCALES = ["en", "es", "de", "ru"] as const;
 export type ShopLocale = (typeof SHOP_LOCALES)[number];
 export const SHOP_GATES = ["content", "license", "disclaimer", "translation", "payments", "fulfillment", "publication"] as const;
 export type ShopGate = (typeof SHOP_GATES)[number];
@@ -16,6 +16,26 @@ export type DigitalProduct = Readonly<{
   copy: Readonly<Record<ShopLocale, ProductCopy>>;
   gates: Readonly<Record<ShopLocale, Readonly<Record<ShopGate, GateReview>>>>;
 }>;
+
+const russianProductCopy: Readonly<Record<string, ProductCopy>> = {
+  "vedic-birth-chart-guide": { title: "Первое знакомство с ведической натальной картой", description: "Бесплатный гид по понятиям карты джйотиш находится в разработке. Он предложит вопросы для внимательного осмысления личного опыта.", contents: ["Как читать условные обозначения карты", "Знаки, дома и грахи: разные роли", "Вопросы для дальнейшего изучения"] },
+  "jyotish-starter-guide": { title: "Введение в джйотиш", description: "Введение в ведическую астрологию как символическую традицию: основные термины и разобранные учебные примеры.", contents: ["Сидерический зодиак и выбранный способ расчёта", "Условные обозначения натальной карты", "Упражнения для размышления и словарь"] },
+  "vedic-twelve-houses": { title: "12 домов в ведической астрологии", description: "Рабочая тетрадь для изучения двенадцати домов через традиционные темы, повседневные примеры и открытые вопросы.", contents: ["Двенадцать листов для изучения домов", "Как темы зависят от карты в целом", "Место для наблюдений и контрпримеров"] },
+  "twenty-seven-nakshatras": { title: "27 накшатр", description: "Учебный материал о 27 лунных стоянках джйотиш с указанием источников и различий между традициями.", contents: ["Справочный лист для каждой накшатры", "Примечания к транслитерации и терминам", "Вопросы для размышления без жёстких характеристик личности"] },
+  "grahas": { title: "Грахи: рабочая тетрадь", description: "Введение в девять грах традиции джйотиш с разграничением физических небесных тел и лунных узлов.", contents: ["Девять листов для изучения грах", "Традиционная символика в контексте", "Упражнения для сопоставления трактовок с опытом"] },
+  "lunar-reflection-journal": { title: "Лунный дневник наблюдений", description: "Недатированный дневник для наблюдения за привычками и выбора небольших намерений находится в разработке. Он не утверждает, что Луна определяет личные результаты.", contents: ["Недатированные страницы наблюдений", "Вопросы для выбора и пересмотра намерений", "Заметки о наблюдении, интерпретации и неопределённости"] },
+  "jyotish-study-bundle": { title: "Учебный комплект по джйотиш", description: "Планируемый комплект гидов и рабочих тетрадей. Окончательный состав будет указан после проверки каждого включённого материала.", contents: ["Планируемый комплект гидов и тетрадей", "Предлагаемая последовательность изучения", "Окончательный состав и редакции ещё проверяются"] },
+  "western-birth-chart-guide": { title: "Первое знакомство с западной натальной картой", description: "Бесплатный гид по условным обозначениям западной натальной карты с тропическим зодиаком находится в разработке. Он дополнит существующий бесплатный мини-разбор, не заменяя его.", contents: ["Солнце, Луна и Асцендент", "Тропический зодиак", "Границы краткой интерпретации"] },
+  "western-starter-guide": { title: "Введение в западную астрологию", description: "Введение в современную западную астрологию с тропическим зодиаком и чётким разграничением знаков, домов и аспектов.", contents: ["Тропический зодиак и устройство карты", "Планеты, дома и аспекты", "Разобранные учебные примеры и вопросы для размышления"] },
+  "western-twelve-houses": { title: "12 домов в западной астрологии", description: "Рабочая тетрадь о темах домов в современной западной астрологии находится в разработке. Каждый пример будет указывать свою систему домов: разные системы не считаются взаимозаменяемыми.", contents: ["Двенадцать листов для изучения домов", "Выбранная система домов в каждом примере", "Наблюдения, контекст и контрпримеры"] },
+  "western-planets": { title: "Планеты в западной астрологии", description: "Рабочая тетрадь о планетной символике современной западной астрологии с разграничением астрономических тел и символической интерпретации.", contents: ["Солнце и Луна как астрологические светила", "Листы для изучения планет, включая внешние", "Вопросы для сопоставления символики с опытом"] },
+  "western-study-bundle": { title: "Учебный комплект по западной астрологии", description: "Планируемый комплект гидов и рабочих тетрадей по западной астрологии с тропическим зодиаком. Окончательные редакции и состав будут указаны после проверки.", contents: ["Гиды по западной астрологии", "Предлагаемая последовательность изучения", "Окончательный состав и редакции ещё проверяются"] },
+};
+const russianCopyFor = (id: string): ProductCopy => {
+  const copy = russianProductCopy[id];
+  if (!copy) throw new Error(`Missing Russian editorial copy: ${id}`);
+  return copy;
+};
 
 const germanProductCopy: Readonly<Record<string, ProductCopy>> = {
   "vedic-birth-chart-guide": { title: "Ein erster Blick auf Ihr vedisches Geburtshoroskop", description: "Ein kostenloser Leitfaden zu den Begriffen einer Jyotish-Karte ist in Vorbereitung. Er enthält Fragen für eine sorgfältige persönliche Reflexion.", contents: ["Die Legende der Horoskopkarte lesen", "Zeichen, Häuser und Grahas: unterschiedliche Aufgaben", "Fragen für das weitere Studium"] },
@@ -38,7 +58,7 @@ const germanCopyFor = (id: string): ProductCopy => {
 };
 const pendingGates = () => Object.fromEntries(SHOP_GATES.map(gate => [gate, "pending"])) as Record<ShopGate, GateReview>;
 const draft = (id: string, format: DigitalProduct["format"], priceKind: DigitalProduct["priceKind"], en: ProductCopy, es: ProductCopy, tradition: ShopTradition = "vedic-lahiri"): DigitalProduct => ({
-  id, tradition, houseMethod: tradition === "vedic-lahiri" ? "whole-sign" : tradition === "western-tropical" ? "declared-per-example" : "not-applicable", status: "draft", format, priceKind, copy: { en, es, de: germanCopyFor(id) }, gates: { en: pendingGates(), es: pendingGates(), de: pendingGates() },
+  id, tradition, houseMethod: tradition === "vedic-lahiri" ? "whole-sign" : tradition === "western-tropical" ? "declared-per-example" : "not-applicable", status: "draft", format, priceKind, copy: { en, es, de: germanCopyFor(id), ru: russianCopyFor(id) }, gates: { en: pendingGates(), es: pendingGates(), de: pendingGates(), ru: pendingGates() },
 });
 
 /** Editorial proposals only. No files, prices or provider URLs are registered. */

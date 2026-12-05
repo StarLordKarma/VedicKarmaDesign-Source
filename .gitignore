@@ -121,6 +121,7 @@ client/public/__manus__/version.json
 .project-config.json
 
 # Local drafts and historical previews are kept outside release commits.
+/work/
 /sandbox/
 /.validation/
 /NEW-CHAT-START.md

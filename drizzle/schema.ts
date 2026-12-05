@@ -1,4 +1,5 @@
-import { boolean, decimal, index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { boolean, check, decimal, index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { sql } from "drizzle-orm";
 
 export const httpMetricBatches=mysqlTable('http_metric_batches',{
  id:varchar('id',{length:64}).primaryKey(),category:varchar('category',{length:20}).notNull(),requests:int('requests').notNull(),errors:int('errors').notNull(),totalMs:int('totalMs').notNull(),maxMs:int('maxMs').notNull(),day:timestamp('day').notNull(),recordedAt:timestamp('recordedAt').defaultNow().notNull(),
@@ -565,9 +566,98 @@ export const paymentRefunds = mysqlTable("payment_refunds", {
 export const verifiedPaymentClaims = mysqlTable('verified_payment_claims', {
   id: int('id').autoincrement().primaryKey(),
   paymentId: varchar('paymentId',{length:128}).notNull(),
-  bookingId: int('bookingId').notNull(),
+  bookingId: int('bookingId'),
+  shopOrderId: varchar('shopOrderId',{length:36}),
   createdAt: timestamp('createdAt').defaultNow().notNull(),
-},table=>({paymentUnique:uniqueIndex('verified_payment_claims_payment_unique').on(table.paymentId),bookingIdx:index('verified_payment_claims_booking_idx').on(table.bookingId)}));
+},table=>({
+  paymentUnique:uniqueIndex('verified_payment_claims_payment_unique').on(table.paymentId),
+  bookingIdx:index('verified_payment_claims_booking_idx').on(table.bookingId),
+  shopIdx:index('verified_payment_claims_shop_idx').on(table.shopOrderId),
+  oneSubject:check('verified_payment_claims_one_subject',sql`(${table.bookingId} IS NOT NULL AND ${table.shopOrderId} IS NULL) OR (${table.bookingId} IS NULL AND ${table.shopOrderId} IS NOT NULL)`),
+}));
+
+/** Digital goods have their own orders; they never enter natal-report generation. */
+export const shopOrders = mysqlTable('shop_orders', {
+  id: varchar('id',{length:36}).primaryKey(),
+  requestKey: varchar('requestKey',{length:64}).notNull(),
+  sku: varchar('sku',{length:96}).notNull(),
+  edition: varchar('edition',{length:40}).notNull(),
+  format: mysqlEnum('format',['audio','pdf','ebook','journal','calendar','bundle']).notNull(),
+  locale: varchar('locale',{length:2}).notNull(),
+  contentLocale: varchar('contentLocale',{length:2}).notNull(),
+  buyerEmail: varchar('buyerEmail',{length:320}).notNull(),
+  priceCents: int('priceCents').notNull(),
+  currency: varchar('currency',{length:3}).notNull(),
+  assetManifestJson: text('assetManifestJson').notNull(),
+  termsSnapshotJson: text('termsSnapshotJson').notNull(),
+  identityHash: varchar('identityHash',{length:64}).notNull(),
+  orderTokenHash: varchar('orderTokenHash',{length:64}).notNull(),
+  state: mysqlEnum('state',['preparing','waiting','paid','manual_review','failed','expired','revoked','refunded']).notNull().default('preparing'),
+  createdAt: timestamp('createdAt').defaultNow().notNull(),
+  updatedAt: timestamp('updatedAt').defaultNow().onUpdateNow().notNull(),
+  expiresAt: timestamp('expiresAt').notNull(),
+},t=>({requestUnique:uniqueIndex('shop_order_request_unique').on(t.requestKey),tokenUnique:uniqueIndex('shop_order_token_unique').on(t.orderTokenHash)}));
+
+export const shopPayments = mysqlTable('shop_payments', {
+  id: varchar('id',{length:36}).primaryKey(),
+  orderId: varchar('orderId',{length:36}).notNull().references(()=>shopOrders.id),
+  provider: mysqlEnum('provider',['direct','riskpay']).notNull(),
+  method: mysqlEnum('method',['crypto','card','apple_pay','google_pay']).notNull(),
+  providerReference: varchar('providerReference',{length:128}),
+  invoiceUrl: text('invoiceUrl'),
+  intentId: varchar('intentId',{length:64}),
+  intentJson: text('intentJson'),
+  identityHash: varchar('identityHash',{length:64}).notNull(),
+  state: mysqlEnum('state',['preparing','waiting','received_review','paid','manual_review','failed','expired','revoked','refunded']).notNull().default('preparing'),
+  createdAt: timestamp('createdAt').defaultNow().notNull(),
+  updatedAt: timestamp('updatedAt').defaultNow().onUpdateNow().notNull(),
+  expiresAt: timestamp('expiresAt').notNull(),
+},t=>({orderUnique:uniqueIndex('shop_payment_order_unique').on(t.orderId),intentUnique:uniqueIndex('shop_payment_intent_unique').on(t.intentId)}));
+
+export const shopWalletBindings = mysqlTable('shop_wallet_bindings', {
+  paymentId: varchar('paymentId',{length:36}).primaryKey().references(()=>shopPayments.id),
+  intentId: varchar('intentId',{length:64}).notNull(),
+  network: varchar('network',{length:24}).notNull(),
+  payer: varchar('payer',{length:128}).notNull(),
+  createdAt: timestamp('createdAt').defaultNow().notNull(),
+},t=>({intentUnique:uniqueIndex('shop_wallet_intent_unique').on(t.intentId)}));
+
+export const shopEntitlements = mysqlTable('shop_entitlements', {
+  orderId: varchar('orderId',{length:36}).primaryKey().references(()=>shopOrders.id),
+  tokenHash: varchar('tokenHash',{length:64}).notNull(),
+  assetManifestJson: text('assetManifestJson').notNull(),
+  state: mysqlEnum('state',['active','revoked']).notNull().default('active'),
+  createdAt: timestamp('createdAt').defaultNow().notNull(),
+  expiresAt: timestamp('expiresAt').notNull(),
+  revokedAt: timestamp('revokedAt'),
+},t=>({tokenUnique:uniqueIndex('shop_entitlement_token_unique').on(t.tokenHash)}));
+
+export const shopDeliveryOutbox = mysqlTable('shop_delivery_outbox', {
+  orderId: varchar('orderId',{length:36}).primaryKey().references(()=>shopOrders.id),
+  locale: varchar('locale',{length:2}).notNull(),
+  recipient: varchar('recipient',{length:320}).notNull(),
+  payloadJson: text('payloadJson').notNull(),
+  idempotencyKey: varchar('idempotencyKey',{length:128}).notNull(),
+  state: mysqlEnum('state',['pending','sending','accepted','failed','cancelled']).notNull().default('pending'),
+  attempts: int('attempts').notNull().default(0),
+  nextAttemptAt: timestamp('nextAttemptAt'),
+  startedAt: timestamp('startedAt'),
+  acceptedAt: timestamp('acceptedAt'),
+  providerMessageId: varchar('providerMessageId',{length:256}),
+  createdAt: timestamp('createdAt').defaultNow().notNull(),
+  updatedAt: timestamp('updatedAt').defaultNow().onUpdateNow().notNull(),
+},t=>({idempotencyUnique:uniqueIndex('shop_delivery_key_unique').on(t.idempotencyKey),pending:index('shop_delivery_pending_idx').on(t.state,t.nextAttemptAt)}));
+
+export const shopWebhookEvents = mysqlTable('shop_webhook_events', {
+  id: varchar('id',{length:36}).primaryKey(),
+  provider: varchar('provider',{length:24}).notNull(),
+  eventId: varchar('eventId',{length:128}).notNull(),
+  bodyHash: varchar('bodyHash',{length:64}).notNull(),
+  orderId: varchar('orderId',{length:36}).notNull().references(()=>shopOrders.id),
+  state: mysqlEnum('state',['verified','processed','rejected']).notNull(),
+  createdAt: timestamp('createdAt').defaultNow().notNull(),
+  processedAt: timestamp('processedAt'),
+},t=>({eventUnique:uniqueIndex('shop_webhook_event_unique').on(t.provider,t.eventId)}));
 
 export const orderMailFlows=mysqlTable('order_mail_flows',{
  bookingId:int('bookingId').primaryKey(),locale:varchar('locale',{length:2}).notNull(),product:varchar('product',{length:32}).notNull(),recipient:varchar('recipient',{length:320}).notNull(),identityHash:varchar('identityHash',{length:64}).notNull(),delaySeconds:int('delaySeconds').notNull(),acceptedAt:timestamp('acceptedAt').defaultNow().notNull(),ackState:varchar('ackState',{length:20}).notNull().default('pending'),ackPayload:text('ackPayload').notNull(),ackStartedAt:timestamp('ackStartedAt'),ackAcceptedAt:timestamp('ackAcceptedAt'),dueAt:timestamp('dueAt'),providerMessageId:varchar('providerMessageId',{length:256}),attempts:int('attempts').notNull().default(0),nextAttemptAt:timestamp('nextAttemptAt'),error:text('error'),updatedAt:timestamp('updatedAt').defaultNow().onUpdateNow().notNull()

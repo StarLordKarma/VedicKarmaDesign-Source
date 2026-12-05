@@ -27,6 +27,7 @@ export function redactRequestPath(path: string) {
     .replace(/\/(?:api\/direct-payment|pay)\/[^/]+/g, "/wallet/[redacted]")
     .replace(/\/status\/[^/]+/g, "/status/[redacted]")
     .replace(/\/api\/client\/report\/[^/]+/g, "/api/client/report/[redacted]")
+    .replace(/\/(api\/shop\/(?:orders|download)|shop\/order)\/[^/]+/g, "/$1/[redacted]")
     .replace(/\/manus-storage\/.*/, "/manus-storage/[redacted]");
 }
 

@@ -43,6 +43,10 @@ describe("observability", () => {
       "/manus-storage/[redacted]"
     );
     expect(redactRequestPath("/health")).toBe("/health");
+    expect(redactRequestPath("/api/shop/orders/private-order-token/confirm?email=private")).toBe("/api/shop/orders/[redacted]/confirm");
+    expect(redactRequestPath("/api/shop/download/private-grant-token/asset-id")).toBe("/api/shop/download/[redacted]/asset-id");
+    expect(redactRequestPath("/shop/order/private-order-token")).toBe("/shop/order/[redacted]");
+    expect(redactRequestPath("/shop/pay/private-payment-token")).not.toContain("private-payment-token");
   });
   it("redacts sensitive keys without changing safe metadata", () => {
     expect(

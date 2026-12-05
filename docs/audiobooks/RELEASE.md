@@ -17,3 +17,7 @@ TypeScript and build pass. Full unit suite: 781 passed, 27 conditional cases ski
 PDF acceptance: 16 PDFs /52 pages strictly parsed, complete text and localized metadata verified. Four new RU pages independently visually inspected; EN/ES/DE guide hashes unchanged. Exact RU SHA-256 `d97b7e6072281d2ca665f8fdd9d48952ec3e290a678ed9c78c1adf6a6b02bb65`. Editorial and security independent 28-case review passes are recorded in QA.md and SECURITY-QA.md.
 
 Live verification and corresponding-source status will be recorded after normal CI/deployment. Original dirty project checkout remains untouched; no secrets, raw chat, customer data or audio binaries enter this branch. Research links/prices are evidence and proposals, not live SKUs: suggested USD2.99,2.99,4.49,3.99; no audio prices are published.
+
+## Deployment receipt — 4 December 2026
+
+PR11 merged as `a74ec0a66cbebeaaa7fbbe7a04850799468129a4` after all four jobs succeeded in both branch run47242195725 and PR run47242109305. Northflank app and migration builds succeeded. Read-only production acceptance passed **39/39** paths/files, including all four shop pages and exact approved PDF bytes, all four homepage/free-reading pages, previous report samples, health/readiness, sitemap, and closed audio/draft boundaries. The actual RU shop was also inspected in the browser. Corresponding source mirror commit `0463915d7dc3792c1ab021e59048df6c6a2de02d` identifies the same main SHA. No order or payment was made. PayPal remains unavailable; audio inventory remains empty.

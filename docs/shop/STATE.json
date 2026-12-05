@@ -1,21 +1,23 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "project": "StarLordKarma/VedicKarmaDesign",
-  "baseSha": "e95fbbfd49f01f44afa2e6339e4e4d1dc901daf1",
-  "branch": "codex/audiobook-shop-2026-12-04",
+  "baseSha": "a74ec0a66cbebeaaa7fbbe7a04850799468129a4",
+  "branch": "codex/digital-goods-checkout-2026-12-05",
   "scope": [
     "Western tropical",
     "Vedic sidereal",
     "RU",
     "DE",
     "EN",
-    "ES"
+    "ES",
+    "Paid PDF/ebook/journal/calendar/bundle/audio checkout",
+    "Existing direct crypto and owner-reviewed card-to-crypto"
   ],
-  "phase": "four-language-extension-sandbox-validated",
+  "phase": "general-digital-checkout-ready-for-controlled-migration-default-off",
   "deploymentAuthorized": true,
   "livePaymentsAuthorized": false,
-  "catalogPublication": "Approved free guide published EN/ES/DE; RU extension under review. Paid draft catalog and audiobooks unavailable.",
+  "catalogPublication": "Approved free guide published RU/EN/ES/DE; paid draft books and audiobooks unavailable.",
   "roles": {
     "coordinator": "root",
     "demand_platforms_payment_compliance": "platform_research",
@@ -66,12 +68,13 @@
     }
   },
   "decisions": [
-    "No new payment or file delivery endpoint",
+    "New shared digital-goods order/payment/entitlement paths implemented; default off and paid catalog empty",
     "Keep existing personalized readings and free funnel unchanged",
     "No external listing without verified published offer",
     "Public mirror must not receive private transcript",
     "Both astrological traditions clearly labeled",
-    "Customer-facing AI labels are not added; mandatory platform disclosures or exceptions require verified compliant channel approval, never false human-origin claims."
+    "Customer-facing AI labels are not added; mandatory platform disclosures or exceptions require verified compliant channel approval, never false human-origin claims.",
+    "User explicitly requested existing crypto and bank-card-to-crypto payment paths for all paid digital goods on 4 December 2026; no real payment was performed."
   ],
   "evidence": {
     "sourceChat": "6b0e633c-0008-83ed-a865-4caf87f0ad8d",
@@ -82,11 +85,11 @@
     "release": "docs/shop/release/RELEASE.md; explicit owner request 2026-12-03"
   },
   "blockers": [
-    "New four-language extension awaits GitHub CI and deployment verification",
-    "Paid static products/audio require actual cleared files, approved payment and private delivery",
-    "PayPal recipient/channel eligibility not supplied or approved; disabled UI placeholder only",
-    "Actual merchant identity and applicable-law/legal terms require verification before new paid checkout",
-    "Human recording rights, territories and audio-quality review incomplete; ES/RU recordings not established"
+    "No completed approved paid catalog entry or full audio master; draft products stay hidden",
+    "Public seller details and approved full purchase conditions requested from owner, not yet supplied",
+    "Actual new-product provider/merchant acceptance and controlled live payment were not performed",
+    "Controlled production migration and exact-image app promotion pending; backup recovery verified locally and app CD held off",
+    "PayPal account eligibility/application credentials unconfirmed; email stored only privately"
   ],
   "reportedApprovals": {
     "status": "user-attested-not-document-verified",
@@ -100,15 +103,17 @@
     "pdfPagesVisuallyReviewed": 51,
     "pdfReadOnlyAcceptance": "16 PDFs /52pages pass; new RU4pages independently visually reviewed",
     "browser": "13 new scenarios passed in isolated server; no real checkout",
-    "github": "PR9 and PR10 merged after green branch/PR checks",
-    "live": "35/35 read-only checks passed 2026-12-04; new extension not deployed"
+    "github": "PR11 push47242195725 and PR47242109305: all4jobs perrun succeeded; merged a74ec0a66cbebeaaa7fbbe7a04850799468129a4",
+    "live": "39/39 read-only checks passed; actual RU shop browser observed; app/migration build success",
+    "sourceMirror": "0463915d7dc3792c1ab021e59048df6c6a2de02d corresponds to a74ec0a66cbebeaaa7fbbe7a04850799468129a4",
+    "newCheckout": "977 unit,25 actualMySQL,13 browser cases passed; TypeScript/build; all8branch/PR checks pass at f438221; actual native-backup migration rehearsal on exact hosted8.4.11 passed"
   },
   "catalog": {
     "total": 12,
     "western": 5,
     "vedic": 6,
     "journal": 1,
-    "localizedDetailPages": 36
+    "localizedDetailPages": 48
   },
   "branchAudit": {
     "checkedAt": "2026-12-03",
@@ -139,19 +144,13 @@
   "publicScope": {
     "locales": [
       "en",
-      "es",
-      "de"
-    ],
-    "guide": "birth-chart-foundations 1.0, four pages each; approved manifest",
-    "existingPersonalizedReadings": "links only, checkout unchanged",
-    "draftProducts": "12 hidden, no sale/download",
-    "candidateLocales": [
-      "en",
       "ru",
       "es",
       "de"
     ],
-    "candidateGuide": "birth-chart-foundations 1.0; four pages each; all four files approved; RU independent review docs/audiobooks/QA.md"
+    "guide": "birth-chart-foundations1.0; four pages each in4languages; exact approved hashes",
+    "existingPersonalizedReadings": "links only, checkout unchanged",
+    "draftProducts": "12 hidden, no sale/download"
   },
   "languageContract": "docs/shop/LANGUAGE-POLICY.md",
   "automation": {
@@ -170,6 +169,11 @@
       "pr": 10,
       "sha": "530d78e7044ef525aa982fafb2222b11ac1d870c",
       "status": "merged and deployed; all8 home/free-reading localized HTML use content-versioned sample links; source mirror confirmation pending"
+    },
+    {
+      "pr": 11,
+      "sha": "a74ec0a66cbebeaaa7fbbe7a04850799468129a4",
+      "status": "published: all8branch/PR checks succeeded;39livechecks passed;publicsource mirrored"
     }
   ],
   "audio": {
@@ -182,6 +186,75 @@
       3.99
     ],
     "pricesLive": false,
-    "research": "docs/audiobooks/RESEARCH-RIGHTS-PRICES.md"
+    "research": "docs/audiobooks/RESEARCH-RIGHTS-PRICES.md",
+    "acquiredSourceChapters": 1,
+    "completeApprovedMasters": 0,
+    "actualHumanListeningReview": "not performed",
+    "readiness": "docs/audiobooks/AUDIO-ACTIVATION-READINESS.md"
+  },
+  "paypal": {
+    "activationRequested": true,
+    "accountType": "Owner will confirm with holder",
+    "recipient": "Supplied privately; not included in public source",
+    "businessEligibility": "not verified",
+    "apiCredentials": "not supplied",
+    "integration": "Isolated sandbox-only protocol client,74 fixture tests; not registered with runtime",
+    "liveEnabled": false,
+    "review": "docs/audiobooks/PAYPAL-ACTIVATION-REVIEW.md",
+    "design": "docs/audiobooks/PAYPAL-SANDBOX-INTEGRATION.md"
+  },
+  "existingRailsUseAuthorized": true,
+  "checkout": {
+    "contract": "docs/shop/CHECKOUT.md",
+    "formats": [
+      "pdf",
+      "ebook",
+      "journal",
+      "calendar",
+      "bundle",
+      "audio"
+    ],
+    "methodsImplemented": [
+      "crypto",
+      "card",
+      "apple_pay",
+      "google_pay"
+    ],
+    "providerAvailability": "inherits direct and owner-reviewed RiskPay settings; card availability depends on hosted provider",
+    "enabled": false,
+    "releasedPaidProducts": 0,
+    "unitPassed": 977,
+    "conditionalSkipped": 44,
+    "mysqlPassed": 25,
+    "browserPassed": 13,
+    "scope": "offline transports / real disposable DB / real browser; no live payment or email",
+    "deploymentGate": "docs/shop/DEPLOYMENT-GATE.md",
+    "predeploy": {
+      "hostMySQL": "8.4.11",
+      "appAutoDeploy": false,
+      "migrationJob": "manual only; run on image change Never; retry0",
+      "managedSnapshot": "before-digital-shop-2026-12-05 completed",
+      "nativeBackup": "before-digital-shop-native-2026-12-05 completed; downloaded to private0600 file",
+      "recoveryRehearsal": "actual native dump restored in isolated local MySQL8.4.11; migration journal41->42;35existing non-ledger/journal tables unchanged;6empty new shop tables",
+      "productionMigration": "not performed",
+      "applicationPromotion": "not performed",
+      "costConstraint": "owner permits only free resources; no additional cloud addon created"
+    }
+  },
+  "privateProducts": {
+    "moonPhasesPlanningJournal2027": {
+      "locales": [
+        "ru",
+        "en",
+        "es",
+        "de"
+      ],
+      "pagesPerEdition": 16,
+      "proposedPriceUSD": 3.99,
+      "saleReady": false,
+      "publication": "none",
+      "register": "docs/shop/PRODUCT-REGISTER.md",
+      "independentFinalReview": "pending, service quota interrupted agents"
+    }
   }
 }

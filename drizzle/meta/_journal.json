@@ -288,6 +288,13 @@
       "when": 1793820000000,
       "tag": "0040_order_mail_flows",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "5",
+      "when": 1796342400000,
+      "tag": "0041_shop_checkout_core",
+      "breakpoints": true
     }
   ]
 }

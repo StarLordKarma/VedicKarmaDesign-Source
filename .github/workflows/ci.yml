@@ -27,7 +27,7 @@ jobs:
       - run: pnpm check
       - name: Install verified settlement directory
         run: node scripts/install-settlement-directory.mjs
-      - run: pnpm test
+      - run: pnpm test --maxWorkers=2
       - run: pnpm build
 
   container:
@@ -42,11 +42,14 @@ jobs:
       - run: docker build -f deploy/Dockerfile.independent -t vedic-karma-design:${{ github.sha }} .
 
   database-integration:
-    runs-on: ubuntu-latest
+    # Match the existing browser job; Playwright1.55 does not support Ubuntu26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     services:
       mysql:
-        image: mysql:8.0
+        # Production Northflank addon was verified as MySQL8.4.11.
+        # Legacy Compose acceptance separately retains MySQL8.0 coverage.
+        image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: ci-ephemeral-only
           MYSQL_DATABASE: vedic_test
@@ -66,7 +69,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec drizzle-kit migrate
       - run: pnpm exec vitest run server/notifications.admin.test.ts
-      - run: RUN_PIPELINE_MYSQL_TESTS=true pnpm exec vitest run server/pipeline-mysql.integration.test.ts server/control-room.mysql.integration.test.ts
+      - run: RUN_PIPELINE_MYSQL_TESTS=true RUN_SHOP_MYSQL_TESTS=true pnpm exec vitest run server/pipeline-mysql.integration.test.ts server/control-room.mysql.integration.test.ts server/shop-schema.mysql.integration.test.ts server/shop-orders.mysql.integration.test.ts
+      - name: Install Chromium for isolated shop acceptance
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Verify digital shop with disposable database and offline payment fixtures
+        run: RUN_SHOP_BROWSER_FIXTURE=true OWNER_OPEN_ID=shop-e2e-owner NODE_ENV=test pnpm exec playwright test e2e/shop-checkout.spec.ts --project=chromium --workers=1
 
   sandbox-e2e:
     runs-on: ubuntu-24.04

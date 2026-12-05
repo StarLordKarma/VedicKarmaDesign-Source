@@ -26,3 +26,7 @@ marketing
 *.sqlite-*
 server/data/geonames-source/
 sandboxes/
+
+# Private product masters, merchant setup and local research are never image inputs.
+.private/
+work/

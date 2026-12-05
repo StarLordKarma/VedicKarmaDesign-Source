@@ -77,6 +77,10 @@ describe("public shop", () => {
     }
   });
   it("renders real Russian shop copy and never substitutes another language's PDF", async () => {
+    // Model an untranslated release explicitly, independently of supported UI locales.
+    const untranslated = release();
+    delete untranslated.files.ru;
+    writeManifest(untranslated);
     const response = await fetch(base + "/shop?lang=ru");
     expect(response.status).toBe(200);
     expect(response.headers.get("Content-Language")).toBe("ru");

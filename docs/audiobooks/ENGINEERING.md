@@ -1,3 +1,33 @@
+# General digital shop engineering — 5 December 2026
+
+The implementation below supersedes the earlier statement that no order/download endpoint exists. The original audiobook release catalog and the new general paid catalog remain empty; `SHOP_CHECKOUT_ENABLED` must equal `true` before shop order pages/APIs are available. No file, product or payment has been released by this work.
+
+## General order and delivery contract
+
+`shared/shop-contract.ts` covers audio, PDF, ebook, journal, calendar and bundle editions. A released product requires approved content, rights, translations, actual files, legal terms, payments and publication; seller identity, complete four-language conditions, a reviewed consent profile and a bounded download window are mandatory. The free approved guide remains free. Product definitions are server-owned; no HTTP request can supply its price, seller, recipient or files. Private asset keys are frozen SHA-256-addressed paths, never customer input.
+
+`server/shop-orders.ts` freezes the edition, USD cents, buyer, file manifest, seller/conditions, consent profile and exact localized declarations accepted at purchase. The HMAC order capability is separate from the HMAC download capability. Direct crypto uses a new UUID-based shop JWT namespace and actual existing transfer verification with nonce and payer binding. Its proof cannot be represented as a natal booking. Global payment claims remain shared with existing readings. Claim, paid state, entitlement and delivery outbox are one database transaction. Refund/revocation retains the claim and disables future download grants; already issued private-storage URLs expire under the existing short storage limit.
+
+## Card through crypto: explicit owner review
+
+`server/shop-riskpay.ts` adapts the existing hosted provider using a private frozen binding persisted before the first wallet request. A durable provisioning state prevents blind wallet re-creation after ambiguous failure. A callback is authenticated to order/payment UUIDs and the private callback secret, then chain receipts are independently checked. It moves only to `received_review`; it never marks a purchase paid. Net USDC received is not proof of the customer's fiat gross debit. Card, Apple Pay and Google Pay choices are provider preferences and remain subject to actual hosted-provider availability.
+
+Authenticated configured owner administrators use `GET /api/shop/owner/reviews` and `POST /api/shop/owner/orders/:id/accept`. Acceptance requires the typed order UUID, current review hash, an explicit checked acknowledgment and a review note; it re-verifies the receipt before the atomic paid/grant transaction. The owner sees the frozen quoted USD amount and actual incoming and merchant USDC separately. Receipt log claims use the exact legacy RiskPay namespace `0x89:transaction:logIndex`. No transaction-level alias is added: the direct rail verifies a distinct USDT nonce transaction, and unrelated USDC outputs can share a provider transaction.
+
+Private customer routes are `/shop/buy/:sku`, `/shop/pay/:orderToken` and `/shop/order/:orderToken`; all use external scripts/styles and no-store/noindex. The email link reopens the order capability page. Only an active paid entitlement can issue a short-lived private S3 download URL. Public responses never include callback secrets, IPN tokens, private object keys or provider error bodies. PayPal remains excluded from the runtime method enum and storefront capabilities.
+
+## Callback recovery and operational access revocation
+
+An authenticated card callback reserves exactly one normalized candidate under the order lock before RPC verification. Conflicting candidates are rejected without replacing the first. Network failure leaves this candidate durable; the existing bounded reconciliation worker retries no more than 12 automatic checks, at least 60 seconds apart, without sending funds or creating another hosted wallet. Successful receipt verification still only enters owner review.
+
+The configured authenticated owner can locate either a crypto or card order with `GET /api/shop/owner/orders/:id`. Its current review hash binds the order state, payment snapshot and grant state. `POST .../:id/recheck` requires the typed UUID, current hash, explicit acknowledgment and a reason; it resets only the existing candidate's verification budget and records the actor/reason. It does not repair ambiguous initial provisioning by creating another wallet. `POST .../:id/revoke` has the same safeguards and atomically revokes future file access and pending delivery, recording that no money has been returned. It never submits a financial refund, erases a payment claim or promises deletion of previously downloaded copies. Already issued storage URLs may remain usable until their short expiry.
+
+## Verification boundaries
+
+Offline protocol fixtures establish code behavior, not provider production acceptance. Root-owned real MySQL tests exercise the actual service and global ledger transactions. Before paid publication, complete actual assets, rights, four-language terms, owner/provider acceptance, refund operations, production callback/RPC readiness, private-storage verification and delivery reconciliation review. Production catalog and feature gates stay closed while these checks are incomplete.
+
+---
+
 # Audiobook and PayPal engineering handoff — 4 December 2026
 
 ## Release boundaries

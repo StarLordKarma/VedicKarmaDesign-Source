@@ -18,18 +18,29 @@ esac
 
 umask 077
 mkdir -p "$BACKUP_DIR"
+# Every producer must finish successfully before its output can be published.
+# POSIX sh reports only the last pipeline command, so do not pipe mysqldump.
+backup_work=$(mktemp -d "$BACKUP_DIR/.vedic-backup.XXXXXX")
+trap 'rm -rf "$backup_work"' 0
+trap 'exit 130' INT
+trap 'exit 143' TERM HUP
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
-target="$BACKUP_DIR/vedic-mysql-$stamp.sql.gz"
-
+target="$BACKUP_DIR/vedic-mysql-$stamp-${backup_work##*.}.sql.gz"
 MYSQL_PWD="$DB_PASSWORD" mysqldump \
   --host="$DB_HOST" --port="$DB_PORT" --user="$DB_USER" \
   --single-transaction --quick --routines --triggers --set-gtid-purged=OFF \
-  "$DB_NAME" | gzip -9 > "$target"
+  "$DB_NAME" > "$backup_work/dump.sql"
+[ -s "$backup_work/dump.sql" ] || { echo "Database dump is empty; backup not published" >&2; exit 1; }
+gzip -9 -c "$backup_work/dump.sql" > "$backup_work/archive.sql.gz"
+gzip -t "$backup_work/archive.sql.gz"
+# Same-directory hard link publishes without replacing any existing backup.
+ln "$backup_work/archive.sql.gz" "$target"
 if command -v sha256sum >/dev/null 2>&1; then
-  (cd "$BACKUP_DIR" && sha256sum "$(basename "$target")" > "$(basename "$target").sha256")
+  (cd "$BACKUP_DIR" && sha256sum "$(basename "$target")" > "$backup_work/checksum")
 else
-  (cd "$BACKUP_DIR" && shasum -a 256 "$(basename "$target")" > "$(basename "$target").sha256")
+  (cd "$BACKUP_DIR" && shasum -a 256 "$(basename "$target")" > "$backup_work/checksum")
 fi
+ln "$backup_work/checksum" "$target.sha256"
 
 if [ -n "${BACKUP_S3_URI:-}" ]; then
   command -v aws >/dev/null 2>&1 || { echo "aws CLI is required for BACKUP_S3_URI" >&2; exit 1; }

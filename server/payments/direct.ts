@@ -17,8 +17,7 @@ export const DIRECT_CHAIN = "0xa86a";
 export const DIRECT_TOKEN = "0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7";
 export const TRANSFER_TOPIC =
   "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
-export type Intent = {
-  bookingId: number;
+export type TransferIntent = {
   id: string;
   recipient: string;
   units: string;
@@ -30,6 +29,7 @@ export type Intent = {
   tron?: { recipient: string; startBlock: number };
   options?: Array<{ network: PaymentNetworkId; startBlock: string }>;
 };
+export type Intent = TransferIntent & { bookingId: number };
 export async function rpc(
   method: string,
   params: unknown[] = [],
@@ -51,7 +51,7 @@ export async function rpc(
     throw new Error("Payment network could not complete the check");
   return body.result;
 }
-export function transferData(intent: Intent) {
+export function transferData(intent: TransferIntent) {
   // An order-specific trailing word is signed as part of the transaction.
   // ERC20 transfer decodes the first two arguments; this binds one transfer to one order.
   return `0xa9059cbb${intent.recipient.slice(2).toLowerCase().padStart(64, "0")}${BigInt(intent.units).toString(16).padStart(64, "0")}${intent.id}`;
@@ -80,17 +80,17 @@ export async function readIntent(token: string): Promise<Intent> {
     throw new Error("Invalid payment networks");
   return intent;
 }
-export function intentOptions(intent: Intent) {
+export function intentOptions(intent: TransferIntent) {
   return (
     intent.options ?? [
       { network: "avalanche" as const, startBlock: intent.startBlock },
     ]
   );
 }
-export function selectIntentNetwork(
-  intent: Intent,
+export function selectIntentNetwork<T extends TransferIntent>(
+  intent: T,
   network: unknown = "avalanche"
-): Intent {
+): T {
   if (!isPaymentNetwork(network))
     throw new Error("Unsupported payment network");
   const option = intentOptions(intent).find(o => o.network === network);
@@ -172,7 +172,7 @@ export const directPaymentProvider: PaymentProvider = {
 export class LatePaymentError extends Error {}
 
 export async function verifyTransfer(
-  intent: Intent,
+  intent: TransferIntent,
   hash: string,
   expectedPayer?: string
 ) {

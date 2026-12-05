@@ -38,9 +38,9 @@ describe("digital shop boundary", () => {
     expect(html).toContain(`<html lang="${locale}">`);
     expect(html).toContain('name="robots" content="noindex,nofollow"');
     expect(html).toContain(`/free-reading?lang=${locale}`);
-    expect(html).toContain(({ en: "PDF bundle", es: "Colección PDF", de: "PDF-Sammlung" })[locale]);
+    expect(html).toContain(({ en: "PDF bundle", es: "Colección PDF", de: "PDF-Sammlung", ru: "Комплект PDF" })[locale]);
     if (locale !== "en") expect(html).not.toContain("PDF bundle");
-    expect(html).toContain(({ en: "tropical zodiac", es: "zodiaco tropical", de: "tropischen Tierkreis" })[locale]);
+    expect(html).toContain(({ en: "tropical zodiac", es: "zodiaco tropical", de: "tropischen Tierkreis", ru: "тропический зодиак" })[locale]);
     for (const tradition of SHOP_TRADITIONS) expect(html).toContain(`id="${tradition}"`);
     expect(html).not.toMatch(/<form|<script|https?:|href="[^"]*(?:checkout|\.pdf|download)|\$\d|application\/ld\+json/);
   });
@@ -65,6 +65,14 @@ describe("digital shop boundary", () => {
       for (const language of SHOP_LOCALES) expect(html).toContain(`/shop/preview/${product.id}?lang=${language}`);
       expect(html).toContain(product.copy[locale].description);
       for (const content of product.copy[locale].contents) expect(html).toContain(content);
+      if (locale === "ru") {
+        expect(html).toContain("В разработке");
+        expect(html).not.toContain(product.copy.en.title);
+        expect(html).not.toContain(product.copy.es.title);
+        expect(html).not.toContain(product.copy.de.title);
+        expect(html).not.toContain("undefined");
+        if (product.format === "PDF bundle") expect(html).toContain("Комплект PDF");
+      }
       if (locale === "de") {
         expect(html).toContain("In Vorbereitung");
         expect(html).not.toContain(product.copy.en.title);
@@ -98,6 +106,7 @@ describe("digital shop boundary", () => {
 
 describe("digital shop release safety", () => {
   it("keeps distinct Western and Vedic lines and all proposed products unreleased", () => {
+    expect(SHOP_LOCALES).toEqual(["en", "es", "de", "ru"]);
     expect(DIGITAL_PRODUCTS).toHaveLength(12);
     expect(new Set(DIGITAL_PRODUCTS.map(product => product.id)).size).toBe(12);
     for (const tradition of ["western-tropical", "vedic-lahiri"] as const) {
@@ -118,6 +127,7 @@ describe("digital shop release safety", () => {
     expect(passesEditorialGates(product, "en")).toBe(true);
     expect(passesEditorialGates(product, "es")).toBe(false);
     expect(passesEditorialGates(product, "de")).toBe(false);
+    expect(passesEditorialGates(product, "ru")).toBe(false);
     for (const gate of SHOP_GATES) for (const state of ["pending", "rejected", undefined]) {
       const candidate = { ...product, gates: { ...product.gates, en: { ...approved, [gate]: state } } } as DigitalProduct;
       expect(passesEditorialGates(candidate, "en")).toBe(false);

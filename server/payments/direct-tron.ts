@@ -6,7 +6,7 @@ import {
   formatTokenUnits,
   type NetworkEstimate,
 } from "../../shared/payment-networks";
-import type { Intent } from "./direct";
+import type { TransferIntent } from "./direct";
 
 export class TronLatePaymentError extends Error {}
 export function tronAddressHex(address: string) {
@@ -52,12 +52,12 @@ export async function prepareTronIntent() {
   if (!Number.isSafeInteger(startBlock)) throw new Error("Invalid TRON block");
   return { recipient, startBlock };
 }
-export function tronTransferData(intent: Intent) {
+export function tronTransferData(intent: TransferIntent) {
   if (!intent.tron) throw new Error("TRON was not offered for this invoice");
   return `a9059cbb${tronAddressHex(intent.tron.recipient).slice(2).padStart(64, "0")}${BigInt(intent.units).toString(16).padStart(64, "0")}${intent.id}`;
 }
 export async function verifyTronTransfer(
-  intent: Intent,
+  intent: TransferIntent,
   hash: string,
   expectedPayer?: string
 ) {
@@ -135,7 +135,7 @@ export async function verifyTronTransfer(
   return true;
 }
 export async function estimateTronPayment(
-  intent: Intent,
+  intent: TransferIntent,
   address: string,
   prices: Record<string, number>
 ): Promise<NetworkEstimate> {
@@ -226,7 +226,7 @@ export async function estimateTronPayment(
   }
 }
 export async function buildTronPayment(
-  intent: Intent,
+  intent: TransferIntent,
   address: string,
   feeLimit: number
 ) {
@@ -250,7 +250,7 @@ export async function buildTronPayment(
 }
 
 export async function tronPaymentCandidates(
-  intent: Intent
+  intent: TransferIntent
 ): Promise<{ hashes: string[]; complete: boolean; expired: boolean }> {
   if (!intent.tron) return { hashes: [], complete: true, expired: true };
   await assertTronMainnet();
@@ -309,7 +309,7 @@ export async function tronPaymentCandidates(
 }
 
 export async function broadcastTronPayment(
-  intent: Intent,
+  intent: TransferIntent,
   tx: any,
   expectedPayer?: string
 ) {
