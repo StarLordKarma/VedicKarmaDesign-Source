@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-07",
   "project": "StarLordKarma/VedicKarmaDesign",
-  "baseSha": "a74ec0a66cbebeaaa7fbbe7a04850799468129a4",
-  "branch": "codex/digital-goods-checkout-2026-12-05",
+  "baseSha": "3e3a4b95819e41d06b96edc173e1e6332b2bd246",
+  "branch": "codex/shop-activation-sales-review-2026-12-05",
   "scope": [
     "Western tropical",
     "Vedic sidereal",
@@ -14,9 +14,9 @@
     "Paid PDF/ebook/journal/calendar/bundle/audio checkout",
     "Existing direct crypto and owner-reviewed card-to-crypto"
   ],
-  "phase": "general-digital-checkout-ready-for-controlled-migration-default-off",
+  "phase": "paid-activation-preparation-and-sales-review",
   "deploymentAuthorized": true,
-  "livePaymentsAuthorized": false,
+  "livePaymentsAuthorized": true,
   "catalogPublication": "Approved free guide published RU/EN/ES/DE; paid draft books and audiobooks unavailable.",
   "roles": {
     "coordinator": "root",
@@ -74,7 +74,8 @@
     "Public mirror must not receive private transcript",
     "Both astrological traditions clearly labeled",
     "Customer-facing AI labels are not added; mandatory platform disclosures or exceptions require verified compliant channel approval, never false human-origin claims.",
-    "User explicitly requested existing crypto and bank-card-to-crypto payment paths for all paid digital goods on 4 December 2026; no real payment was performed."
+    "User explicitly requested existing crypto and bank-card-to-crypto payment paths for all paid digital goods on 4 December 2026; no real payment was performed.",
+    "User authorised paid sales via existing crypto/card-to-crypto and supplied Dubai business address and support email; authorization is distinct from verified file/provider/product readiness."
   ],
   "evidence": {
     "sourceChat": "6b0e633c-0008-83ed-a865-4caf87f0ad8d",
@@ -157,7 +158,7 @@
     "id": "karma-life-design",
     "status": "ACTIVE",
     "schedule": "Every other Friday at 10:00 Europe/Moscow",
-    "scope": "Existing approved storefront; actual aggregate evidence; no price/payment/legal changes"
+    "scope": "Actual aggregate sales and consented traffic; two complete periods; prepare checked new-SKU replacements; preserve existing entitlements; no unapproved publication or price/payment/legal changes"
   },
   "releaseHistory": [
     {
@@ -255,6 +256,55 @@
       "publication": "none",
       "register": "docs/shop/PRODUCT-REGISTER.md",
       "independentFinalReview": "pending, service quota interrupted agents"
+    }
+  },
+  "productionCheckoutRelease": {
+    "mainSha": "3e3a4b95819e41d06b96edc173e1e6332b2bd246",
+    "pr": 12,
+    "migration": "applied 2026-12-05; 42 journal records and 6 shop tables verified",
+    "appDeployment": "vedic-karma-app-64fd577997",
+    "readOnlyLiveChecks": "62 passed at release",
+    "paidCatalog": "empty; checkout off",
+    "continuousDeployment": "off; explicit promotion after checks"
+  },
+  "merchantContact": {
+    "status": "owner-supplied public details recorded",
+    "evidence": [
+      "MERCHANT-DETAILS.md"
+    ],
+    "eligibilityVerified": false
+  },
+  "salesReview": {
+    "status": "implemented in branch; release checks pending",
+    "evidence": [
+      "SALES-REVIEW.md"
+    ],
+    "replacementAutomatic": false
+  },
+  "reviewerAvailability": {
+    "checkedAt": "2026-12-07",
+    "status": "agents resumed; independent editorial, engineering and calendar reviews performed",
+    "engineering": "review findings addressed; final SQL regression CI pending",
+    "editorial": "bounded re-review PASS; not legal certification",
+    "calendar": "content/translation/rights/layout bounded PASS for four exact private PDFs; sales readiness separate"
+  },
+  "productReadiness": {
+    "moonPhasesPlanningJournal2027": {
+      "locales": [
+        "en",
+        "ru",
+        "de",
+        "es"
+      ],
+      "pagesEach": 16,
+      "proposedPriceCents": 399,
+      "currency": "USD",
+      "content": "independent bounded PASS",
+      "rights": "independent bounded PASS for own artwork/font embedding",
+      "translationAndLayout": "independent bounded PASS across all64pages",
+      "privateStorage": "not uploaded/verified",
+      "providerAcceptance": "pending actual price/minimum/fee/eligibility evidence",
+      "publication": "not released"
     }
   }
 }

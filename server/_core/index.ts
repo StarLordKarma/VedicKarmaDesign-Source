@@ -1,3 +1,5 @@
+import { registerShopLegalRoutes } from "../shop-legal";
+import { registerShopSalesRoutes } from "../shop-sales";
 import { registerShopRoutes } from "../shop-routes";
 import { startShopWorker } from "../shop-delivery";
 import {registerOrderMailRoutes} from '../order-mail-routes';
@@ -99,6 +101,8 @@ async function startServer() {
   registerReadingGuides(app);
   registerReadingSite(app);
   registerShopRoutes(app);
+  registerShopLegalRoutes(app);
+  registerShopSalesRoutes(app);
   registerDigitalShop(app);
   startShopWorker();
   registerCardSandboxRoutes(app);

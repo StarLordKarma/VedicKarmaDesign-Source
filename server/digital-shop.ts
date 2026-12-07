@@ -1,3 +1,4 @@
+import { createShopService } from "./shop-orders";
 import { registerShopPages } from "./shop-page";
 import { registerAudioShop } from "./digital-shop-audio";
 import type { Express, Request, Response } from "express";
@@ -61,10 +62,17 @@ export function registerDigitalShop(app: Express, options: { loadGuide?: typeof 
     if (!digitalShopEnabled() && !digitalShopPreviewEnabled()) { notFound(res); return; }
     res.type("css").set("X-Content-Type-Options", "nosniff").sendFile(resolve("reading-core/shop.css"));
   });
+  app.get("/shop/assets/shop-audience.mjs", (_req, res) => {
+    if (!digitalShopEnabled() || process.env.SHOP_CHECKOUT_ENABLED !== "true") { notFound(res); return; }
+    res.type("application/javascript").set("X-Content-Type-Options", "nosniff").sendFile(resolve("reading-core/shop-audience.mjs"));
+  });
   app.get("/shop", publicGuard, (req, res) => {
     const locale = localeOf(req, res);
     if (!locale) return;
-    htmlHeaders(res, locale).type("html").send(renderPublicDigitalShop(locale, loadGuide(locale)));
+    const products = createShopService().catalog(locale).products;
+    htmlHeaders(res, locale);
+    if (products.length) res.set("Content-Security-Policy", "default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
+    res.type("html").send(renderPublicDigitalShop(locale, loadGuide(locale), products));
   });
   app.get(`/shop/download/${GUIDE_ID}`, publicGuard, (req, res) => {
     const locale = localeOf(req, res);

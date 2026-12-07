@@ -24,6 +24,7 @@ import {
   SHOP_RELEASE_GATES,
   type ReleasedShopProduct,
 } from "../shared/shop-contract";
+import { shopSalesReport } from "./shop-sales";
 import { deliverShopOrder } from "./shop-delivery";
 import { createShopRiskPayAdapter } from "./shop-riskpay";
 import { POLYGON_NATIVE_USDC } from "./payments/riskpay-settlement";
@@ -381,6 +382,12 @@ suite("actual shop service transactions on disposable MySQL", () => {
         .from(verifiedPaymentClaims)
         .where(eq(verifiedPaymentClaims.paymentId, claim("1")))
     ).toHaveLength(1);
+    const tomorrow = new Date(Date.now() + 86400000);
+    const sales = await shopSalesReport(14, "de", tomorrow);
+    const sold = sales.products.find(p => p.sku === product().sku)!;
+    expect(sold).toMatchObject({ paid: 1, paidValueCents: product().priceCents, markedRefunds: 0, revokedAccess: 0, decision: "unlisted" });
+    expect(sold.started).toBeGreaterThanOrEqual(1);
+    expect(sales.conversionRate).toBeNull();
     const status = await s.status(order.orderToken);
     expect(status.files).toHaveLength(1);
     const row = (
@@ -846,4 +853,23 @@ suite("actual shop service transactions on disposable MySQL", () => {
         .where(eq(verifiedPaymentClaims.paymentId, claim("9")))
     ).toHaveLength(1);
   });
+  it("includes prior-period failures and late operational changes in the sales evidence", async () => {
+    const now = new Date(Date.now() + 86400000);
+    const old = new Date(now.getTime() - 20 * 86400000);
+    const before = (await shopSalesReport(14, "en", now)).products.find(p => p.sku === product().sku)?.paymentIssues ?? 0;
+    const order = await service().create(input());
+    await db.update(shopOrders).set({state:"failed",createdAt:old,updatedAt:old}).where(eq(shopOrders.id,order.orderId));
+    expect((await shopSalesReport(14,"en",now)).products.find(p=>p.sku===product().sku)?.paymentIssues).toBe(before+1);
+    // Card preparation failures can persist only on the payment row.
+    await db.update(shopOrders).set({state:"preparing",updatedAt:old}).where(eq(shopOrders.id,order.orderId));
+    await db.update(shopPayments).set({state:"failed",updatedAt:old}).where(eq(shopPayments.orderId,order.orderId));
+    expect((await shopSalesReport(14,"en",now)).products.find(p=>p.sku===product().sku)?.paymentIssues).toBe(before+1);
+    // One troubled order counts once even when both records carry failure states.
+    await db.update(shopOrders).set({state:"failed",updatedAt:old}).where(eq(shopOrders.id,order.orderId));
+    expect((await shopSalesReport(14,"en",now)).products.find(p=>p.sku===product().sku)?.paymentIssues).toBe(before+1);
+    // An old order can fail during the comparison window; its late update also counts.
+    await db.update(shopOrders).set({createdAt:new Date(now.getTime()-60*86400000),updatedAt:old}).where(eq(shopOrders.id,order.orderId));
+    expect((await shopSalesReport(14,"en",now)).products.find(p=>p.sku===product().sku)?.paymentIssues).toBe(before+1);
+  });
+
 });

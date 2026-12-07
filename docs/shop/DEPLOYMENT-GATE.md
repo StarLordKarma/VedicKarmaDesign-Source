@@ -1,6 +1,8 @@
 # Shared-checkout deployment gate
 
-Status: 5 December 2026. PR12 is prepared for controlled release. Backup recovery and app-promotion controls have now been verified as recorded below; production migration and app promotion are still pending. Paid inventory and SHOP_CHECKOUT_ENABLED remain closed independently of this gate.
+Latest status: production migration and PR12 application promotion completed successfully on 5 December 2026. Exact main: 3e3a4b95819e41d06b96edc173e1e6332b2bd246. Migration job f82053e8-fe99-4c20-9130-f177aaa96474 exited0 at12:32:37UTC; actual schema check confirmed MySQL8.4.11,42 migration records, new shopOrderId and6shop tables. Application glad-mine-482 was promoted afterwards at12:36UTC, deployment vedic-karma-app-64fd577997. All62 read-only live checks passed. The same image was observed Running1/1 without restarts on7December. Main CI47519964347 and corresponding-source publication47519964187 passed. Unconditional app CD remains off; future publication requires explicit verified promotion. Paid inventory and SHOP_CHECKOUT_ENABLED remain closed independently of this infrastructure release.
+
+The sections below retain historical pre-release checkpoints, not the current production status. The native backup recovery was rehearsed successfully on isolated local MySQL8.4.11 without overwriting production:37 source tables,35 unchanged non-ledger/journal tables, migration journal41→42 and six empty shop tables. Private receipt and backup metadata stay outside Git; no customer dump or credentials are published.
 
 ## Observed deployment dependency
 
