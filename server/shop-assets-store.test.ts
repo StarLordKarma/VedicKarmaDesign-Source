@@ -11,9 +11,11 @@ import {
 const pdf = Buffer.from("%PDF-1.4\n% synthetic test only\n%%EOF\n");
 function fixture(
   extra: {
+    r2Denial?: string;
     publicCanary?: boolean;
     publicMaster?: boolean;
     signedBad?: boolean;
+    signedStatus?: number;
     conditionalIgnored?: boolean;
     cleanupFails?: boolean;
   } = {}
@@ -35,7 +37,9 @@ function fixture(
     },
     async signedGet(key) {
       return (
-        "https://private.example.test/" +
+        (extra.r2Denial !== undefined
+          ? "https://account.r2.cloudflarestorage.com/"
+          : "https://private.example.test/") +
         key +
         "?X-Amz-Signature=private-provider-secret"
       );
@@ -58,8 +62,11 @@ function fixture(
     calls.push((u.search ? "signed:" : "anonymous:") + key);
     if (u.search)
       return new Response(extra.signedBad ? "bad" : objects.get(key)!.bytes, {
+        status: extra.signedStatus ?? 200,
         headers: { "Content-Type": "application/pdf" },
       });
+    if (extra.r2Denial !== undefined)
+      return new Response(extra.r2Denial, { status: 400 });
     return new Response(null, {
       status: (canary ? extra.publicCanary : extra.publicMaster) ? 200 : 403,
     });
@@ -310,4 +317,78 @@ describe("actual S3 command adapter, offline transport only", () => {
     ).rejects.toThrow();
     expect(send).not.toHaveBeenCalled();
   });
+});
+
+import { r2MissingAuthorization } from "./shop-assets-store";
+describe("specific R2 anonymous authentication refusal", () => {
+  const xml =
+    "<Error><Code>InvalidArgument</Code><Message>Authorization</Message></Error>";
+  const address = "https://account.r2.cloudflarestorage.com/bucket/key";
+  it("recognizes the exact bounded authentication response only on the configured R2 API host", async () => {
+    expect(
+      await r2MissingAuthorization(new Response(xml, { status: 400 }), address)
+    ).toBe(true);
+    for (const url of [
+      "https://private.example.test/key",
+      address + "?x=1",
+      address.replace("https:", "http:"),
+      "https://account.r2.cloudflarestorage.com.attacker.test/key",
+    ])
+      expect(
+        await r2MissingAuthorization(new Response(xml, { status: 400 }), url)
+      ).toBe(false);
+  });
+  it("rejects generic400, malformed/oversize/XML entity responses, other statuses and other arguments", async () => {
+    for (const body of [
+      "",
+      "bad",
+      xml.replace("Authorization", "Other"),
+      xml.replace("InvalidArgument", "AccessDenied"),
+      xml + " ".repeat(4096),
+      "<!DOCTYPE Error>" + xml,
+      xml.replace("Authorization", "Authoriz&#97;tion"),
+      "<?xml nonsense?>"+xml,
+    ])
+      expect(
+        await r2MissingAuthorization(
+          new Response(body, { status: 400 }),
+          address
+        )
+      ).toBe(false);
+    expect(
+      await r2MissingAuthorization(new Response(xml, { status: 200 }), address)
+    ).toBe(false);
+  });
+});
+
+it("requires exact signed canary bytes before accepting the specific R2 refusal in the full upload", async () => {
+  const xml =
+    "<Error><Code>InvalidArgument</Code><Message>Authorization</Message></Error>";
+  const good = fixture({ r2Denial: xml });
+  const receipt = await good.upload(pdf, "master.pdf", shopAssetHash(pdf));
+  expect(receipt.verification).toMatchObject({
+    preflightAnonymousStatus: 400,
+    objectAnonymousStatus: 400,
+    exactBytesVerified: true,
+    publicationApproved: false,
+  });
+  const master = good.calls.findIndex(
+    c => c === `put:${receipt.asset.storageKey}`
+  );
+  expect(good.calls.slice(0, master).some(c => c.startsWith("signed:"))).toBe(
+    true
+  );
+  for (const extra of [
+    { r2Denial: "bad" },
+    { r2Denial: xml, signedBad: true },
+    { r2Denial: xml, signedStatus: 206 },
+  ]) {
+    const bad = fixture(extra);
+    await expect(
+      bad.upload(pdf, "master.pdf", shopAssetHash(pdf))
+    ).rejects.toBeInstanceOf(Error);
+    expect(
+      bad.objects.has(`shop-assets/${shopAssetHash(pdf)}/master.pdf`)
+    ).toBe(false);
+  }
 });

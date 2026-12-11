@@ -202,6 +202,44 @@ export function createShopAssetS3Store(
     },
   };
 }
+/** Recognizes only the observed R2 missing-authorization XML, never a generic400. */
+export async function r2MissingAuthorization(
+  response: Response,
+  address: string
+): Promise<boolean> {
+  const url = new URL(address);
+  if (
+    response.status !== 400 ||
+    url.protocol !== "https:" ||
+    url.search ||
+    url.username ||
+    url.password ||
+    !/^[a-z0-9.-]+\.r2\.cloudflarestorage\.com$/.test(url.hostname)
+  )
+    return false;
+  const reader = response.body?.getReader();
+  if (!reader) return false;
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    for (;;) {
+      const r = await reader.read();
+      if (r.done) break;
+      size += r.value.length;
+      if (size > 4096) return false;
+      chunks.push(r.value);
+    }
+    const bytes = Buffer.concat(chunks);
+    const xml = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    return /^(?:<\?xml version="1\.0"(?: encoding="UTF-8")?\?>\s*)?<Error>\s*<Code>InvalidArgument<\/Code>\s*<Message>Authorization<\/Message>\s*<\/Error>\s*$/.test(
+      xml
+    );
+  } catch {
+    return false;
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+}
 export function createShopAssetUpload(
   options: {
     store?: () => ShopAssetStore;
@@ -246,7 +284,10 @@ export function createShopAssetUpload(
   async function denied(url: string) {
     const result = await http(url);
     try {
-      if (![401, 403, 404].includes(result.status))
+      if (
+        ![401, 403, 404].includes(result.status) &&
+        !(await r2MissingAuthorization(result, url))
+      )
         fail("SHOP_ASSET_PRIVACY_UNVERIFIED", 503);
     } finally {
       await result.body?.cancel().catch(() => {});
@@ -295,7 +336,7 @@ export function createShopAssetUpload(
         const canaryUrls = urls(await store.signedGet(canaryKey));
         const response = await http(canaryUrls.signed);
         if (
-          !response.ok ||
+          response.status !== 200 ||
           response.headers.get("content-type") !== "application/pdf"
         ) {
           await response.body?.cancel().catch(() => {});

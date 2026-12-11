@@ -54,3 +54,9 @@ Official references checked 7 December 2026:
 - [S3 conditional writes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html): preventing replacement of existing objects.
 
 Tests use synthetic bytes, injected in-memory storage, mocked AWS command transport and a loopback HTTP server. No test points at a real bucket or uses real credentials. They exercise owner/other-admin rejection, Origin failures, media/size limits, filename traversal/hash/PDF checks, preflight-before-master ordering, providers ignoring conditional writes, signed/anonymous failures, duplicate exact-byte/MIME checks, bounded stream reads, sanitized failures, four-language UI, rate limiting and refusal to delete masters. These fixtures establish code behavior, not production-provider acceptance.
+
+## R2 compatibility correction —11December2026
+
+The actual configured endpoint returned HTTP400 with the exact XML error Code `InvalidArgument`, Message `Authorization` when queried without a signature. A harmless canary at the same path was read with a valid signature (200, exact bytes); conditional overwrite returned412; the canary was removed. The English master was independently absent (authenticated HEAD404). This was a false negative of the initial status-only401/403/404 rule, not evidence that a paid file had uploaded successfully.
+
+The correction additionally recognizes ONLY this exact bounded UTF-8 XML document on an HTTPS hostname under `.r2.cloudflarestorage.com`, with no credentials or query. All other400responses, hosts, redirects, malformed/oversize/entity XML and signed-canary failures remain closed. The preflight ordering and post-write check remain mandatory. This does not certify public aliases/CDNs or enable a product. AWS documentation describes generic InvalidArgument as ambiguous; a bare400is never sufficient: [S3 errors](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/ErrorResponses.html).
