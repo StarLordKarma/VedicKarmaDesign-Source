@@ -1,3 +1,4 @@
+import { registerShopAssets } from "../shop-assets";
 import { registerShopLegalRoutes } from "../shop-legal";
 import { registerShopSalesRoutes } from "../shop-sales";
 import { registerShopRoutes } from "../shop-routes";
@@ -86,6 +87,8 @@ async function startServer() {
   app.use(searchIndexingHeaders);
   registerSearchRoutes(app);
   app.use(crossSiteWriteGuard);
+  // Owner/raw PDF authentication must precede generic body parsing and the shop catchall.
+  registerShopAssets(app);
   const server = createServer(app);
   // Reject abusive requests before reading and allocating their bodies.
   app.use("/api/trpc",trpcRateLimitMiddleware);
