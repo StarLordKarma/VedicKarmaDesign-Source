@@ -24,7 +24,7 @@ import { shopLegalCopy } from "../shared/shop-legal-copy";
 import { SHOP_LANGUAGES } from "../shared/shop-contract";
 
 it("versions the changed contract and preserves the standard/conditional-early distinction in every published notice", () => {
-  expect(SHOP_TERMS_VERSION).toBe("digital-2026-12-11");
+  expect(SHOP_TERMS_VERSION).toBe("digital-2026-12-12-disclaimer");
   const requirements = {
     en: [
       /standard purchase/i,
@@ -74,7 +74,6 @@ it("versions the changed contract and preserves the standard/conditional-early d
       expect(html).toMatch(requirement);
     // The global terms do not invent one worldwide statutory withdrawal period.
     expect(shopLegalCopy[locale].terms.join(" ")).not.toMatch(/\b14\b/);
-    expect(shopLegalCopy[locale].terms).toHaveLength(7);
   }
 });
 

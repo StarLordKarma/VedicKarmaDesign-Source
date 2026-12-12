@@ -1,3 +1,4 @@
+import { shopDisclaimerCopy } from "./shop-disclaimer";
 import type { ShopLanguage } from "./shop-contract";
 type LegalCopy = {
   termsTitle: string;
@@ -14,6 +15,8 @@ export const shopLegalCopy: Record<ShopLanguage, LegalCopy> = {
     back: "Back to the shop",
     version: "Version",
     terms: [
+      shopDisclaimerCopy.en.purpose,
+      shopDisclaimerCopy.en.rights,
       "The seller and purchase support contact are shown on this page. These terms apply to digital products sold through this shop. A separately linked external marketplace identifies its own seller, checkout and terms before you leave this site.",
       "Before payment, check the exact edition, content language, file format, price in USD and access period. A purchase covers the edition shown, for personal use; it does not include resale rights, a personal chart reading, future editions or a subscription. PDF files require a compatible PDF reader; other formats and requirements are specified in the offer.",
       "Direct cryptocurrency payments must use the exact supported network, asset and quoted amount shown in the order. The card option acquires cryptocurrency through an external provider. Provider eligibility checks, conversion charges and availability are shown there. Verified net settlement requires seller review before files are released; completing a provider page does not itself prove payment. Never send wallet recovery phrases or private keys.",
@@ -36,6 +39,8 @@ export const shopLegalCopy: Record<ShopLanguage, LegalCopy> = {
     back: "Вернуться в магазин",
     version: "Редакция",
     terms: [
+      shopDisclaimerCopy.ru.purpose,
+      shopDisclaimerCopy.ru.rights,
       "Продавец и контакт поддержки указаны на этой странице. Условия относятся к цифровым товарам этого магазина. При переходе на внешнюю площадку продавец, оформление заказа и условия этой площадки указываются отдельно.",
       "Перед оплатой проверьте редакцию, язык материала, формат файла, цену в USD и срок доступа. Покупка даёт право личного использования указанного издания без перепродажи; она не включает персональный разбор карты, будущие редакции или подписку. Для PDF нужна совместимая программа просмотра; требования других форматов указываются в предложении.",
       "Прямой криптоплатёж должен соответствовать сети, активу и сумме в заказе. Оплата картой предусматривает покупку криптовалюты через внешнего провайдера. Проверки клиента, комиссии конвертации и доступность показаны у провайдера. Перед выдачей файлов продавец проверяет подтверждённое чистое поступление; успешная страница провайдера сама по себе не подтверждает оплату. Никогда не передавайте секретные ключи или фразу восстановления кошелька.",
@@ -58,6 +63,8 @@ export const shopLegalCopy: Record<ShopLanguage, LegalCopy> = {
     back: "Zurück zum Shop",
     version: "Fassung",
     terms: [
+      shopDisclaimerCopy.de.purpose,
+      shopDisclaimerCopy.de.rights,
       "Verkäufer und Kontakt zum Kundensupport sind auf dieser Seite angegeben. Diese Bedingungen gelten für digitale Produkte dieses Shops. Ein verlinkter externer Marktplatz weist seinen Verkäufer, Bestellvorgang und seine Bedingungen gesondert aus.",
       "Prüfen Sie vor der Zahlung Ausgabe, Inhaltssprache, Dateiformat, USD-Preis und Zugangsfrist. Der Kauf umfasst die angegebene Ausgabe zum persönlichen Gebrauch, keine Weiterverkaufsrechte, persönliche Horoskopdeutung, künftigen Ausgaben oder Abonnements. PDF-Dateien benötigen ein kompatibles Leseprogramm; Anforderungen anderer Formate stehen im Angebot.",
       "Direkte Kryptozahlungen müssen Netzwerk, Vermögenswert und Betrag der Bestellung genau entsprechen. Bei der Kartenoption wird über einen externen Anbieter Kryptowährung gekauft. Prüfungen, Umrechnungsgebühren und Verfügbarkeit werden dort angezeigt. Vor der Dateifreigabe prüft der Verkäufer den bestätigten Nettoeingang; eine erfolgreiche Anbieterseite allein belegt die Zahlung nicht. Geben Sie niemals private Schlüssel oder Wiederherstellungsphrasen weiter.",
@@ -80,6 +87,8 @@ export const shopLegalCopy: Record<ShopLanguage, LegalCopy> = {
     back: "Volver a la tienda",
     version: "Versión",
     terms: [
+      shopDisclaimerCopy.es.purpose,
+      shopDisclaimerCopy.es.rights,
       "El vendedor y el contacto de asistencia figuran en esta página. Estas condiciones se aplican a los productos digitales vendidos en esta tienda. Un mercado externo enlazado identifica por separado a su vendedor, su proceso de pago y sus condiciones.",
       "Antes de pagar, comprueba la edición, el idioma del contenido, el formato, el precio en USD y el plazo de acceso. La compra cubre la edición indicada para uso personal; no incluye reventa, lectura de una carta personal, ediciones futuras ni suscripción. Los PDF requieren un lector compatible; los requisitos de otros formatos se indican en la oferta.",
       "Los pagos directos en criptomonedas deben coincidir con la red, el activo y el importe exactos del pedido. La opción de tarjeta compra criptomonedas mediante un proveedor externo. Sus verificaciones, comisiones de conversión y disponibilidad se muestran allí. El vendedor revisa la liquidación neta verificada antes de entregar los archivos; completar la página del proveedor no confirma por sí solo el pago. Nunca compartas claves privadas ni frases de recuperación.",
