@@ -1,4 +1,6 @@
 import type { ShopLanguage } from "../shared/shop-contract";
+import { EUROPE_MARKET_POLICY_ID, type ShopMarketPolicy } from "../shared/shop-market-policy";
+import { shopCheckoutCopy } from "../shared/shop-copy";
 import { shopTrackingKey } from "./shop-tracking";
 export type ShopCard = {
   sku: string;
@@ -8,6 +10,7 @@ export type ShopCard = {
   priceCents: number;
   currency: "USD";
   format: string;
+  legal?: { marketPolicy?: ShopMarketPolicy };
 };
 const copy = {
   en: {
@@ -69,7 +72,10 @@ export function renderShopCards(
 ) {
   if (!products.length) return "";
   const c = copy[locale];
+  const marketNotice = products.some(p => p.legal?.marketPolicy?.id === EUROPE_MARKET_POLICY_ID)
+    ? `<p class="shop-note">${esc(shopCheckoutCopy[locale].marketNotice)}</p>`
+    : "";
   const languageName = (code: ShopLanguage) =>
     ({ en: "English", ru: "Русский", de: "Deutsch", es: "Español" })[code];
-  return `<section aria-labelledby="downloads-title" class="shop-ready-section"><h2 id="downloads-title">${c.title}</h2><p>${c.note}</p>${products.map(p => `<article class="shop-ready-guide" data-shop-product="${shopTrackingKey(p.sku)}"><div class="shop-book" aria-hidden="true"><span>KARMA LIFE DESIGN</span><div class="shop-book-symbol">☽</div><b>${esc(p.title)}</b><small>${esc(languageName(p.contentLocale))}</small></div><div class="shop-guide-copy"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><p>${c.language}: <strong>${esc(languageName(p.contentLocale))}</strong> · ${esc(new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }).format(p.priceCents / 100))}</p><a class="shop-action" data-shop-buy href="/shop/buy/${encodeURIComponent(p.sku)}?lang=${locale}">${c.buy}</a></div></article>`).join("")}</section><section id="shop-privacy-choice" aria-label="${c.privacy}" hidden><h2>${c.privacy}</h2><p>${c.explain}</p><button type="button" data-shop-allow>${c.allow}</button> <button type="button" data-shop-decline>${c.decline}</button></section><button type="button" id="shop-privacy-open">${c.privacy}</button><nav class="shop-footer-nav"><a href="/shop/terms?lang=${locale}">${esc({ en: "Digital purchase terms", ru: "Условия покупки цифровых товаров", de: "Kaufbedingungen für Downloads", es: "Condiciones de compra digital" }[locale])}</a><a href="/shop/privacy?lang=${locale}">${c.privacy}</a></nav>`;
+  return `<section aria-labelledby="downloads-title" class="shop-ready-section"><h2 id="downloads-title">${c.title}</h2><p>${c.note}</p>${marketNotice}${products.map(p => `<article class="shop-ready-guide" data-shop-product="${shopTrackingKey(p.sku)}"><div class="shop-book" aria-hidden="true"><span>KARMA LIFE DESIGN</span><div class="shop-book-symbol">☽</div><b>${esc(p.title)}</b><small>${esc(languageName(p.contentLocale))}</small></div><div class="shop-guide-copy"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><p>${c.language}: <strong>${esc(languageName(p.contentLocale))}</strong> · ${esc(new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }).format(p.priceCents / 100))}</p><a class="shop-action" data-shop-buy href="/shop/buy/${encodeURIComponent(p.sku)}?lang=${locale}">${c.buy}</a></div></article>`).join("")}</section><section id="shop-privacy-choice" aria-label="${c.privacy}" hidden><h2>${c.privacy}</h2><p>${c.explain}</p><button type="button" data-shop-allow>${c.allow}</button> <button type="button" data-shop-decline>${c.decline}</button></section><button type="button" id="shop-privacy-open">${c.privacy}</button><nav class="shop-footer-nav"><a href="/shop/terms?lang=${locale}">${esc({ en: "Digital purchase terms", ru: "Условия покупки цифровых товаров", de: "Kaufbedingungen für Downloads", es: "Condiciones de compra digital" }[locale])}</a><a href="/shop/privacy?lang=${locale}">${c.privacy}</a></nav>`;
 }

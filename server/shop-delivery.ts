@@ -15,6 +15,7 @@ import {
 import { ENV } from "./_core/env";
 import { shopCheckoutCopy } from "../shared/shop-copy";
 import type { ShopLanguage } from "../shared/shop-contract";
+import { SHOP_COUNTRY_CODES } from "../shared/shop-market-policy";
 
 const esc = (value: string) =>
   value.replace(
@@ -117,6 +118,9 @@ export function renderShopReceipt(order: any, link: string) {
     !r ||
     !legal ||
     typeof legal.conditions?.[locale] !== "string" ||
+    (terms.buyerCountry !== undefined &&
+      (typeof terms.buyerCountry !== "string" ||
+        !SHOP_COUNTRY_CODES.includes(terms.buyerCountry))) ||
     !terms.declarations ||
     typeof terms.declarations !== "object"
   )
@@ -138,6 +142,9 @@ export function renderShopReceipt(order: any, link: string) {
     [r.contact, legal.sellerContact],
     [r.total, total],
     [r.language, order.contentLocale],
+    ...(terms.buyerCountry
+      ? [[shopCheckoutCopy[locale].marketCountry, terms.buyerCountry]]
+      : []),
     [r.accepted, terms.acceptedAt],
     [r.until, order.expiresAt.toISOString()],
     [r.terms, terms.termsVersion],

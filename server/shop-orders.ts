@@ -1,3 +1,7 @@
+import {
+  shopMarketCountryAllowed,
+  shopMarketSnapshot,
+} from "../shared/shop-market-policy";
 import { z } from "zod";
 import { shopCheckoutCopy } from "../shared/shop-copy";
 import {
@@ -136,6 +140,13 @@ export function createShopService(dependencies: ShopDependencies = {}) {
   const prepare = dependencies.prepareIntent ?? prepareShopDirectIntent,
     verify = dependencies.verifyTransfer ?? verifyShopTransfer;
   const riskpay = dependencies.riskpay ?? createShopRiskPayAdapter();
+  // New shop card sales need a separate explicit release decision. A trusted
+  // server-side adapter injection keeps isolated fixtures independent of env.
+  // Never apply this creation gate to existing order/receipt/grant processing.
+  const cardCreationAvailable = () =>
+    riskpay.available() &&
+    (dependencies.riskpay !== undefined ||
+      process.env.SHOP_CARD_ENABLED === "true");
   const signedDownload = dependencies.signedDownload ?? storageGetSignedUrl;
   const dbReady = async () => {
     const db = await database();
@@ -143,7 +154,7 @@ export function createShopService(dependencies: ShopDependencies = {}) {
     return db;
   };
   const availableProducts = () =>
-    enabled() && (paymentAvailable() || riskpay.available())
+    enabled() && (paymentAvailable() || cardCreationAvailable())
       ? catalog().filter(isReleasedShopProduct)
       : [];
   function integrity(order: any, payment?: any) {
@@ -666,9 +677,9 @@ export function createShopService(dependencies: ShopDependencies = {}) {
         products,
         capabilities: {
           crypto: enabled() && paymentAvailable(),
-          card: enabled() && riskpay.available(),
-          apple_pay: enabled() && riskpay.available(),
-          google_pay: enabled() && riskpay.available(),
+          card: enabled() && cardCreationAvailable(),
+          apple_pay: enabled() && cardCreationAvailable(),
+          google_pay: enabled() && cardCreationAvailable(),
           paypal: false,
         },
       };
@@ -679,7 +690,9 @@ export function createShopService(dependencies: ShopDependencies = {}) {
       if (!parsed.success) fail("SHOP_INVALID_REQUEST");
       const value = parsed.data;
       if (
-        value.method === "crypto" ? !paymentAvailable() : !riskpay.available()
+        value.method === "crypto"
+          ? !paymentAvailable()
+          : !cardCreationAvailable()
       )
         fail("SHOP_UNAVAILABLE", 404);
       if (value.method !== "crypto" && !value.consents.cardViaCryptoAccepted)
@@ -688,6 +701,15 @@ export function createShopService(dependencies: ShopDependencies = {}) {
         item => item.sku === value.sku && item.edition === value.edition
       );
       if (!product) fail("SHOP_PRODUCT_UNAVAILABLE", 404);
+      if (
+        product.legal.marketPolicy &&
+        (!shopMarketCountryAllowed(
+          product.legal.marketPolicy,
+          value.buyerCountry
+        ) ||
+          value.consents.marketDeclaration !== true)
+      )
+        fail("SHOP_MARKET_NOT_AVAILABLE", 403);
       if (product.priceCents !== value.expectedPriceCents)
         fail("SHOP_PRICE_CHANGED", 409);
       if (
@@ -704,7 +726,16 @@ export function createShopService(dependencies: ShopDependencies = {}) {
         paymentId = randomUUID();
       const requestHash = shopDigest(JSON.stringify(value));
       const c = shopCheckoutCopy[value.locale];
+      const market = product.legal.marketPolicy
+        ? shopMarketSnapshot(
+            product.legal.marketPolicy,
+            value.buyerCountry,
+            c.marketDeclaration,
+            created.toISOString()
+          )
+        : undefined;
       const declarations = {
+        ...(market ? { marketDeclaration: c.marketDeclaration } : {}),
         terms: c.terms,
         privacy: c.privacy,
         ...(product.legal.consentProfile === "early-digital-content"
@@ -733,6 +764,9 @@ export function createShopService(dependencies: ShopDependencies = {}) {
           declarations,
           acceptedAt: created.toISOString(),
           requestHash,
+          ...(market
+            ? { buyerCountry: value.buyerCountry, marketPolicy: market }
+            : {}),
         }),
         orderTokenHash: "",
         state: "preparing",
@@ -869,6 +903,7 @@ export function createShopService(dependencies: ShopDependencies = {}) {
         title: terms.title,
         format: order.format,
         contentLocale: order.contentLocale,
+        buyerCountry: terms.buyerCountry ?? null,
         priceCents: order.priceCents,
         currency: order.currency,
         state: order.state,

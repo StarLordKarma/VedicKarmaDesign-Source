@@ -93,8 +93,12 @@ afterEach(() => {
 });
 
 describe("independent shop release and request security", () => {
-  it("ships no paid production SKU and every unapproved release gate blocks a fixture", () => {
-    expect(SHOP_PAID_PRODUCTS).toEqual([]);
+  it("ships only reviewed market-restricted PDF editions and every unapproved gate blocks a fixture", () => {
+    expect(SHOP_PAID_PRODUCTS).toHaveLength(4);
+    for (const released of SHOP_PAID_PRODUCTS) {
+      expect(isReleasedShopProduct(released)).toBe(true);
+      expect(released.legal.marketPolicy?.id).toBe("europe-excluded-2026-12-11-v1");
+    }
     expect(isReleasedShopProduct(product())).toBe(true);
     for (const gate of SHOP_RELEASE_GATES)
       for (const status of ["pending", "rejected", undefined])
@@ -460,7 +464,7 @@ describe("independent service pre-payment boundaries", () => {
       withdrawalAcknowledged: false,
     },
   });
-  it("keeps production paid catalog empty even if configuration opts in", async () => {
+  it("exposes only reviewed production products and rejects an unknown fixture SKU", async () => {
     const database = vi.fn(async () => {
       throw Error("No database access permitted in this fixture");
     });
@@ -473,7 +477,7 @@ describe("independent service pre-payment boundaries", () => {
       database,
       prepareIntent,
     });
-    expect(service.catalog("ru").products).toEqual([]);
+    expect(service.catalog("ru").products).toHaveLength(SHOP_PAID_PRODUCTS.length);
     expect(service.catalog("ru").capabilities).toMatchObject({
       card: false,
       apple_pay: false,

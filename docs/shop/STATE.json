@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-12",
   "project": "StarLordKarma/VedicKarmaDesign",
-  "baseSha": "3e3a4b95819e41d06b96edc173e1e6332b2bd246",
-  "branch": "codex/shop-activation-sales-review-2026-12-05",
+  "baseSha": "9e593be09a7e4e16a71f559404e5a7538d224a60",
+  "branch": "codex/shop-calendar-launch-2026-12-11",
   "scope": [
     "Western tropical",
     "Vedic sidereal",
@@ -14,7 +14,7 @@
     "Paid PDF/ebook/journal/calendar/bundle/audio checkout",
     "Existing direct crypto and owner-reviewed card-to-crypto"
   ],
-  "phase": "paid-activation-preparation-and-sales-review",
+  "phase": "reviewed-four-pdf-catalog-awaiting-controlled-release",
   "deploymentAuthorized": true,
   "livePaymentsAuthorized": true,
   "catalogPublication": "Approved free guide published RU/EN/ES/DE; paid draft books and audiobooks unavailable.",
@@ -75,7 +75,8 @@
     "Both astrological traditions clearly labeled",
     "Customer-facing AI labels are not added; mandatory platform disclosures or exceptions require verified compliant channel approval, never false human-origin claims.",
     "User explicitly requested existing crypto and bank-card-to-crypto payment paths for all paid digital goods on 4 December 2026; no real payment was performed.",
-    "User authorised paid sales via existing crypto/card-to-crypto and supplied Dubai business address and support email; authorization is distinct from verified file/provider/product readiness."
+    "User authorised paid sales via existing crypto/card-to-crypto and supplied Dubai business address and support email; authorization is distinct from verified file/provider/product readiness.",
+    "12December owner confirmed truthful VedicGuru trading/contact address and explicitly requested existing reading RiskPay card channel for shop. No personal name/phone is published. No actual charge or provider acceptance for399 claimed."
   ],
   "evidence": {
     "sourceChat": "6b0e633c-0008-83ed-a865-4caf87f0ad8d",
@@ -158,7 +159,7 @@
     "id": "karma-life-design",
     "status": "ACTIVE",
     "schedule": "Every other Friday at 10:00 Europe/Moscow",
-    "scope": "Actual aggregate sales and consented traffic; two complete periods; prepare checked new-SKU replacements; preserve existing entitlements; no unapproved publication or price/payment/legal changes"
+    "scope": "Actual aggregate sales and consented traffic; two complete periods; prepare checked new-SKU replacements; preserve existing entitlements; no unapproved publication or price/payment/legal changes; preserve European sales exclusion and no personal name/phone; no expansion of markets; new-PDF card route pending"
   },
   "releaseHistory": [
     {
@@ -175,6 +176,21 @@
       "pr": 11,
       "sha": "a74ec0a66cbebeaaa7fbbe7a04850799468129a4",
       "status": "published: all8branch/PR checks succeeded;39livechecks passed;publicsource mirrored"
+    },
+    {
+      "pr": 13,
+      "sha": "8332cc4069f8a4e796283dee8e4ae20880d8680d",
+      "status": "Merged/deployed: sales review, storefront and shop legal pages; paid catalog stayed empty"
+    },
+    {
+      "pr": 14,
+      "sha": "157a3f2c02e1426ca8c6f259921ec758a36fefdf",
+      "status": "Merged/deployed: owner-only immutable private PDF upload; initial R2 denial false negative, no master approved until PR15"
+    },
+    {
+      "pr": 15,
+      "sha": "9e593be09a7e4e16a71f559404e5a7538d224a60",
+      "status": "Merged/deployed: narrow R2 exact authorization-denial recognition; all four actual PDF uploads and known application-alias denial verified"
     }
   ],
   "audio": {
@@ -240,7 +256,8 @@
       "productionMigration": "not performed",
       "applicationPromotion": "not performed",
       "costConstraint": "owner permits only free resources; no additional cloud addon created"
-    }
+    },
+    "reviewedDefinitionsAwaitingRelease": 4
   },
   "privateProducts": {
     "moonPhasesPlanningJournal2027": {
@@ -306,5 +323,41 @@
       "providerAcceptance": "pending actual price/minimum/fee/eligibility evidence",
       "publication": "not released"
     }
-  }
+  },
+  "latestCheckpoint": {
+    "date": "2026-12-11",
+    "productionCommit": "9e593be09a7e4e16a71f559404e5a7538d224a60",
+    "deployment": "vedic-karma-app-86dcf8c5fd",
+    "build": "sudden-join-9703",
+    "deployedAtUTC": "2026-12-11T11:06:05Z",
+    "health": "2/2 passing, 0 restarts observed",
+    "actualPdfUploads": 4,
+    "exactBytesAndHashesVerified": true,
+    "objectEndpointScope": "Configured S3 endpoint only; unsigned R2 400 exact Authorization denial, signed canary 200 exact bytes; not global bucket/alias certification",
+    "knownApplicationAlias": "All four /manus-storage/shop-assets paths returned403 anonymously without PDF bytes",
+    "privateReceiptSha256": "f142506f29c39eb8145a82854ba4e6258edd807d2554110fa62c573616b4f77c",
+    "offlineMySqlCasesPassed": 5,
+    "productionRpcReadOnly": "All four configured networks: chain ID matches and block number readable; no transactions",
+    "salesEnabled": false,
+    "card399RouteVerified": false,
+    "personalNameOrPhonePublished": false,
+    "publicationPending": [
+      "Final release-head CI",
+      "Controlled deploy and checkout/card flag enablement",
+      "Read-only production checks"
+    ],
+    "catalogDefinitionsReviewed": 4,
+    "fullTestsBeforeMetadata": {
+      "passed": 1045,
+      "skipped": 45
+    },
+    "finalMetadataTargetedTestsPassed": 50
+  },
+  "marketDecision": {
+    "date": "2026-12-11",
+    "instruction": "Exclude European countries from new shop sales; no public personal name or telephone",
+    "enforcement": "Implemented/tested country self-declaration gate; awaiting deployment; not verified physical geolocation",
+    "existingPurchases": "Preserve purchase-time conditions and access; no retroactive cancellation of rights"
+  },
+  "verificationScope": "Historical checkpoints below retain their original scope; latestCheckpoint records 11 December operations. Final launch head checks pending."
 }

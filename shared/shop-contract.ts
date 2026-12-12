@@ -1,3 +1,9 @@
+import { SHOP_CALENDAR_PRODUCTS } from "./shop-calendar-products";
+import {
+  SHOP_COUNTRY_CODES,
+  validShopMarketPolicy,
+  type ShopMarketPolicy,
+} from "./shop-market-policy";
 import { z } from "zod";
 export const SHOP_LANGUAGES = ["en", "ru", "es", "de"] as const;
 export type ShopLanguage = (typeof SHOP_LANGUAGES)[number];
@@ -35,6 +41,7 @@ export type ShopOffer = Readonly<{
   downloadHours: number;
   immediateDeliveryEligible: boolean;
   consentProfile: "standard" | "early-digital-content";
+  marketPolicy?: ShopMarketPolicy;
 }>;
 export type ReleasedShopProduct = Readonly<{
   sku: string;
@@ -57,8 +64,8 @@ export type ReleasedShopProduct = Readonly<{
     >
   >;
 }>;
-/** No unfinished paid material is offered. Free published guides use their existing route. */
-export const SHOP_PAID_PRODUCTS: readonly ReleasedShopProduct[] = [];
+/** Only release-reviewed products; free guides retain their existing route. */
+export const SHOP_PAID_PRODUCTS: readonly ReleasedShopProduct[] = SHOP_CALENDAR_PRODUCTS;
 export const shopLanguage = (value: unknown): ShopLanguage | null =>
   value === undefined
     ? "en"
@@ -108,6 +115,8 @@ export function isReleasedShopProduct(product: ReleasedShopProduct): boolean {
     legal.downloadHours < 1 ||
     legal.downloadHours > 87600 ||
     !["standard", "early-digital-content"].includes(legal.consentProfile) ||
+    (legal.marketPolicy !== undefined &&
+      !validShopMarketPolicy(legal.marketPolicy)) ||
     ![legal.termsUrl, legal.privacyUrl].every(
       url =>
         typeof url === "string" &&
@@ -169,6 +178,11 @@ export const shopCreateSchema = z
     edition: z.string().max(40),
     locale: z.enum(SHOP_LANGUAGES),
     buyerEmail: z.string().trim().email().max(320),
+    buyerCountry: z
+      .string()
+      .length(2)
+      .refine(value => SHOP_COUNTRY_CODES.includes(value))
+      .optional(),
     expectedPriceCents: z.number().int().positive().max(100_000_000),
     method: z.enum(["crypto", "card", "apple_pay", "google_pay"]),
     consents: z
@@ -178,6 +192,7 @@ export const shopCreateSchema = z
         termsAccepted: z.literal(true),
         privacyAccepted: z.literal(true),
         cardViaCryptoAccepted: z.boolean().default(false),
+        marketDeclaration: z.boolean().optional(),
         immediateDelivery: z.boolean().default(false),
         withdrawalAcknowledged: z.boolean().default(false),
       })

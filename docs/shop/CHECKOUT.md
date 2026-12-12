@@ -31,3 +31,11 @@ Delivery reuses private storage and the existing transactional mail provider. Fu
 - The published four-language free library passed39 read-only live checks and has matching public corresponding source. Checkout commit590dcba passed all four branchCI jobs in run47511000848. Subsequent backup corrections need their own CI. Deployment is held for verified backup/restore and migration-before-app ordering: see DEPLOYMENT-GATE.md. Locally passing fixtures do not establish live provider eligibility.
 
 Remaining activation gates: actual completed paid files and territory rights, audio listening review/full masters where relevant, real seller identity and complete approved conditions, provider-specific merchant/content compatibility and controlled payment acceptance. The user has requested activation through existing rails; unavailable evidence is not substituted with approved flags. No new prices or listings are live. Proposed audio prices2.99–4.49USD remain research proposals.
+
+## Separate gate for new shop card orders
+
+`SHOP_CARD_ENABLED` defaults off and must be exactly `true` before new shop card, Apple Pay or Google Pay orders are offered or accepted by the create API. The provider must also be available under its existing checks. Direct shop crypto and existing personalized-reading payment rails are unchanged. This gate does not certify a provider minimum, fee, seller eligibility or acceptance of the USD 3.99 PDF offer; those require a separate actual-route review. Hiding a browser choice alone is insufficient, so creation is also rejected server-side.
+
+Turning this flag off does not disable the status page, hosted checkout link, authenticated callback verification, owner review, existing entitlement downloads or delivery of an already-created card order. The flag is intentionally outside the RiskPay adapter's availability check. The broader existing checkout/service gates retain their previous behavior.
+
+Tests may explicitly inject a trusted server-side RiskPay adapter to exercise offline protocol/fulfillment fixtures with the creation flag off. This dependency is not read from an HTTP request, catalog field or customer input. Production service construction uses its default adapter and the explicit environment flag. No paid offer or runtime flag is enabled by this preparation change.
