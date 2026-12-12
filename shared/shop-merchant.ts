@@ -7,4 +7,4 @@ export const SHOP_MERCHANT = {
     "Al Saqr Business Tower, 91 Sheikh Zayed Rd, Trade Center Second, Dubai, UAE",
   email: "vedickarmadesign@atomicmail.io",
 } as const;
-export const SHOP_TERMS_VERSION = "digital-2026-12-12-disclaimer";
+export const SHOP_TERMS_VERSION = "digital-2026-12-12-no-country";

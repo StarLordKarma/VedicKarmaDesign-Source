@@ -2,16 +2,9 @@ export const SHOP_CHECKOUT_LOCALES = ["en", "ru", "es", "de"] as const;
 export type ShopCheckoutLocale = (typeof SHOP_CHECKOUT_LOCALES)[number];
 export const shopCheckoutCopy = {
   en: {
-    marketExcluded: "not available",
-    marketTitle: "Country and sales availability",
     marketCountry: "Country of residence",
-    marketChoose: "Choose your actual country",
-    marketNotice:
-      "This edition is not sold to residents of Europe or buyers currently there, including the EU/EEA, UK, Switzerland, and the additional territories and Europe/Asia boundary countries excluded in the list. Your country is self-declared; physical location is not verified.",
     marketDeclaration:
       "I confirm that the selected country is my country of residence and that I am currently outside all excluded markets.",
-    marketBlocked:
-      "This edition is unavailable for the selected country. No order or payment will be created.",
     languages: { en: "English", ru: "Russian", es: "Spanish", de: "German" },
     method: "Payment method",
     methods: {
@@ -116,17 +109,9 @@ export const shopCheckoutCopy = {
     },
   },
   ru: {
-    marketExcluded:
-      "\u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e",
-    marketTitle: "Страна и доступность покупки",
     marketCountry: "Страна постоянного проживания",
-    marketChoose: "Выберите вашу действительную страну",
-    marketNotice:
-      "Это издание не продаётся жителям Европы и покупателям, находящимся там, включая ЕС/ЕЭЗ, Великобританию, Швейцарию, а также отмеченные в списке территории и страны на границе Европы и Азии. Страну указывает покупатель; фактическое местоположение не проверяется.",
     marketDeclaration:
       "Подтверждаю, что выбранная страна — моя страна постоянного проживания и что сейчас я нахожусь вне всех исключённых рынков.",
-    marketBlocked:
-      "Покупка этого издания недоступна для выбранной страны. Заказ и платёж не будут созданы.",
     languages: {
       en: "Английский",
       ru: "Русский",
@@ -236,16 +221,9 @@ export const shopCheckoutCopy = {
     },
   },
   es: {
-    marketExcluded: "no disponible",
-    marketTitle: "País y disponibilidad de la compra",
     marketCountry: "País de residencia",
-    marketChoose: "Elige tu país de residencia real",
-    marketNotice:
-      "Esta edición no se vende a residentes de Europa ni a compradores que estén allí, incluidos la UE/EEE, Reino Unido, Suiza y los territorios y países limítrofes entre Europa y Asia excluidos en la lista. El comprador declara el país; no se verifica su ubicación física.",
     marketDeclaration:
       "Confirmo que el país seleccionado es mi país de residencia y que actualmente estoy fuera de todos los mercados excluidos.",
-    marketBlocked:
-      "Esta edición no está disponible para el país seleccionado. No se creará ningún pedido ni pago.",
     languages: { en: "Inglés", ru: "Ruso", es: "Español", de: "Alemán" },
     method: "Medio de pago",
     methods: {
@@ -351,16 +329,9 @@ export const shopCheckoutCopy = {
     },
   },
   de: {
-    marketExcluded: "nicht verf\u00fcgbar",
-    marketTitle: "Land und Verfügbarkeit",
     marketCountry: "Wohnsitzland",
-    marketChoose: "Wählen Sie Ihr tatsächliches Wohnsitzland",
-    marketNotice:
-      "Diese Ausgabe wird nicht an Personen mit Wohnsitz oder aktuellem Aufenthalt in Europa verkauft, einschließlich EU/EWR, Vereinigtem Königreich, Schweiz sowie den in der Liste ausgeschlossenen Gebieten und Ländern an der Grenze zwischen Europa und Asien. Die Länderangabe stammt vom Käufer; der tatsächliche Standort wird nicht überprüft.",
     marketDeclaration:
       "Ich bestätige, dass das gewählte Land mein Wohnsitzland ist und dass ich mich derzeit außerhalb aller ausgeschlossenen Märkte befinde.",
-    marketBlocked:
-      "Diese Ausgabe ist für das gewählte Land nicht verfügbar. Es wird keine Bestellung oder Zahlung erstellt.",
     languages: {
       en: "Englisch",
       ru: "Russisch",

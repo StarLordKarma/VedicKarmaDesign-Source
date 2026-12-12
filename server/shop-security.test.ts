@@ -93,11 +93,11 @@ afterEach(() => {
 });
 
 describe("independent shop release and request security", () => {
-  it("ships only reviewed market-restricted PDF editions and every unapproved gate blocks a fixture", () => {
+  it("ships only reviewed PDF editions and every unapproved gate blocks a fixture", () => {
     expect(SHOP_PAID_PRODUCTS).toHaveLength(4);
     for (const released of SHOP_PAID_PRODUCTS) {
       expect(isReleasedShopProduct(released)).toBe(true);
-      expect(released.legal.marketPolicy?.id).toBe("europe-excluded-2026-12-11-v1");
+      expect(released.legal.marketPolicy).toBeUndefined();
     }
     expect(isReleasedShopProduct(product())).toBe(true);
     for (const gate of SHOP_RELEASE_GATES)

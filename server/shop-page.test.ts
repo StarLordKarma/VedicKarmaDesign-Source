@@ -179,16 +179,10 @@ describe("common shop checkout UI", () => {
         .window.document;
       const c = shopCheckoutCopy[locale];
       expect(doc.documentElement.lang).toBe(locale);
-      expect(
-        doc.querySelectorAll(
-          'input[type="checkbox"]:not([name="marketDeclaration"])'
-        )
-      ).toHaveLength(5);
-      expect(
-        (doc.querySelector('[name="marketDeclaration"]') as HTMLInputElement)
-          .disabled
-      ).toBe(true);
-      expect((doc.getElementById("market") as HTMLElement).hidden).toBe(true);
+      expect(doc.querySelectorAll('input[type="checkbox"]')).toHaveLength(5);
+      expect(doc.querySelector('[name="marketDeclaration"]')).toBeNull();
+      expect(doc.getElementById("market")).toBeNull();
+      expect(doc.querySelector('[name="buyerCountry"]')).toBeNull();
       for (const checkbox of doc.querySelectorAll('input[type="checkbox"]')) {
         expect(checkbox.hasAttribute("checked")).toBe(false);
         expect(checkbox.hasAttribute("required")).toBe(true);

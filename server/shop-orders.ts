@@ -1,7 +1,3 @@
-import {
-  shopMarketCountryAllowed,
-  shopMarketSnapshot,
-} from "../shared/shop-market-policy";
 import { z } from "zod";
 import { shopCheckoutCopy } from "../shared/shop-copy";
 import {
@@ -688,7 +684,16 @@ export function createShopService(dependencies: ShopDependencies = {}) {
       if (!enabled()) fail("SHOP_UNAVAILABLE", 404);
       const parsed = shopCreateSchema.safeParse(input);
       if (!parsed.success) fail("SHOP_INVALID_REQUEST");
-      const value = parsed.data;
+      // Stale clients may still send these optional fields. They no longer
+      // determine availability or become part of a new purchase snapshot.
+      const {
+        buyerCountry: _buyerCountry,
+        consents: oldConsents,
+        ...fields
+      } = parsed.data;
+      const { marketDeclaration: _marketDeclaration, ...consents } =
+        oldConsents;
+      const value = { ...fields, consents };
       if (
         value.method === "crypto"
           ? !paymentAvailable()
@@ -701,15 +706,6 @@ export function createShopService(dependencies: ShopDependencies = {}) {
         item => item.sku === value.sku && item.edition === value.edition
       );
       if (!product) fail("SHOP_PRODUCT_UNAVAILABLE", 404);
-      if (
-        product.legal.marketPolicy &&
-        (!shopMarketCountryAllowed(
-          product.legal.marketPolicy,
-          value.buyerCountry
-        ) ||
-          value.consents.marketDeclaration !== true)
-      )
-        fail("SHOP_MARKET_NOT_AVAILABLE", 403);
       if (product.priceCents !== value.expectedPriceCents)
         fail("SHOP_PRICE_CHANGED", 409);
       if (
@@ -726,16 +722,8 @@ export function createShopService(dependencies: ShopDependencies = {}) {
         paymentId = randomUUID();
       const requestHash = shopDigest(JSON.stringify(value));
       const c = shopCheckoutCopy[value.locale];
-      const market = product.legal.marketPolicy
-        ? shopMarketSnapshot(
-            product.legal.marketPolicy,
-            value.buyerCountry,
-            c.marketDeclaration,
-            created.toISOString()
-          )
-        : undefined;
+      const { marketPolicy: _marketPolicy, ...legal } = product.legal;
       const declarations = {
-        ...(market ? { marketDeclaration: c.marketDeclaration } : {}),
         terms: c.terms,
         privacy: c.privacy,
         ...(product.legal.consentProfile === "early-digital-content"
@@ -756,7 +744,7 @@ export function createShopService(dependencies: ShopDependencies = {}) {
         currency: "USD",
         assetManifestJson: JSON.stringify(product.assets),
         termsSnapshotJson: JSON.stringify({
-          legal: product.legal,
+          legal,
           title: product.copy[value.locale].title,
           termsVersion: product.termsVersion,
           privacyVersion: product.privacyVersion,
@@ -764,9 +752,6 @@ export function createShopService(dependencies: ShopDependencies = {}) {
           declarations,
           acceptedAt: created.toISOString(),
           requestHash,
-          ...(market
-            ? { buyerCountry: value.buyerCountry, marketPolicy: market }
-            : {}),
         }),
         orderTokenHash: "",
         state: "preparing",

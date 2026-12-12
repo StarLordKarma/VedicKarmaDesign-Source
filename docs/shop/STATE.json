@@ -14,7 +14,7 @@
     "Paid PDF/ebook/journal/calendar/bundle/audio checkout",
     "Existing direct crypto and owner-reviewed card-to-crypto"
   ],
-  "phase": "reviewed-four-pdf-catalog-awaiting-controlled-release",
+  "phase": "no-country-release-awaiting-ci",
   "deploymentAuthorized": true,
   "livePaymentsAuthorized": true,
   "catalogPublication": "Approved free guide published RU/EN/ES/DE; paid draft books and audiobooks unavailable.",
@@ -76,7 +76,8 @@
     "Customer-facing AI labels are not added; mandatory platform disclosures or exceptions require verified compliant channel approval, never false human-origin claims.",
     "User explicitly requested existing crypto and bank-card-to-crypto payment paths for all paid digital goods on 4 December 2026; no real payment was performed.",
     "User authorised paid sales via existing crypto/card-to-crypto and supplied Dubai business address and support email; authorization is distinct from verified file/provider/product readiness.",
-    "12December owner confirmed truthful VedicGuru trading/contact address and explicitly requested existing reading RiskPay card channel for shop. No personal name/phone is published. No actual charge or provider acceptance for399 claimed."
+    "12December owner confirmed truthful VedicGuru trading/contact address and explicitly requested existing reading RiskPay card channel for shop. No personal name/phone is published. No actual charge or provider acceptance for399 claimed.",
+    "Owner explicitly repeated removal of country controls and European restriction. No country is inferred from language; agreed disclaimer and mandatory rights retained."
   ],
   "evidence": {
     "sourceChat": "6b0e633c-0008-83ed-a865-4caf87f0ad8d",
@@ -238,8 +239,8 @@
       "google_pay"
     ],
     "providerAvailability": "inherits direct and owner-reviewed RiskPay settings; card availability depends on hosted provider",
-    "enabled": false,
-    "releasedPaidProducts": 0,
+    "enabled": true,
+    "releasedPaidProducts": 4,
     "unitPassed": 977,
     "conditionalSkipped": 44,
     "mysqlPassed": 25,
@@ -257,7 +258,8 @@
       "applicationPromotion": "not performed",
       "costConstraint": "owner permits only free resources; no additional cloud addon created"
     },
-    "reviewedDefinitionsAwaitingRelease": 4
+    "reviewedDefinitionsAwaitingRelease": 4,
+    "productionConfirmedAtCommit": "bf883b1a3408bb229e2f070c8bd73d1872da89cd"
   },
   "privateProducts": {
     "moonPhasesPlanningJournal2027": {
@@ -354,10 +356,18 @@
     "finalMetadataTargetedTestsPassed": 50
   },
   "marketDecision": {
-    "date": "2026-12-11",
-    "instruction": "Exclude European countries from new shop sales; no public personal name or telephone",
-    "enforcement": "Implemented/tested country self-declaration gate; awaiting deployment; not verified physical geolocation",
-    "existingPurchases": "Preserve purchase-time conditions and access; no retroactive cancellation of rights"
+    "date": "2026-12-12",
+    "instruction": "Remove residence/current-location input and European creation restrictions; language selection only",
+    "enforcement": "Removal prepared and independently tested; pending CI and controlled deployment",
+    "existingPurchases": "Keep immutable historical terms, hashes, grants and receipts; no retroactive rewrite",
+    "legalScope": "Mandatory consumer rights remain; technical removal is not worldwide legal compliance certification"
   },
-  "verificationScope": "Historical checkpoints below retain their original scope; latestCheckpoint records 11 December operations. Final launch head checks pending."
+  "verificationScope": "Historical checkpoints below retain their original scope; latestCheckpoint records 11 December operations. Final launch head checks pending.",
+  "countryRemoval": {
+    "phase": "prepared-not-deployed",
+    "termsVersion": "digital-2026-12-12-no-country",
+    "contract": "docs/shop/NO-COUNTRY-2026-12-12.md",
+    "migrationRequired": false,
+    "newProvider": false
+  }
 }

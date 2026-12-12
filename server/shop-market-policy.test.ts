@@ -1,25 +1,22 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { randomUUID } from "node:crypto";
-import { JSDOM } from "jsdom";
-import {
-  SHOP_COUNTRY_CODES,
-  EUROPE_MARKET_EXCLUSIONS,
-  EUROPE_MARKET_POLICY_ID,
-  shopMarketCountryAllowed,
-} from "../shared/shop-market-policy";
+import { createHash, randomUUID } from "node:crypto";
 import {
   SHOP_LANGUAGES,
   SHOP_RELEASE_GATES,
-  isReleasedShopProduct,
   shopCreateSchema,
   type ReleasedShopProduct,
 } from "../shared/shop-contract";
-import { createShopService, shopOrderIdentity } from "./shop-orders";
-import { shopOrders, shopPayments } from "../drizzle/schema";
-import { renderShopCheckoutPage, shopCheckoutScript } from "./shop-page";
-import { shopCheckoutCopy } from "../shared/shop-copy";
-const policy = { id: EUROPE_MARKET_POLICY_ID };
-function product(withPolicy = true): ReleasedShopProduct {
+import { EUROPE_MARKET_POLICY_ID } from "../shared/shop-market-policy";
+import {
+  createShopService,
+  shopOrderIdentity,
+  shopOrderToken,
+  shopDigest,
+} from "./shop-orders";
+import { shopOrders, shopPayments, shopEntitlements } from "../drizzle/schema";
+
+// Synthetic old-policy metadata tests backward compatibility; never a live SKU.
+function product(): ReleasedShopProduct {
   return {
     sku: "private-market-fixture",
     edition: "1",
@@ -56,14 +53,14 @@ function product(withPolicy = true): ReleasedShopProduct {
       downloadHours: 72,
       immediateDeliveryEligible: true,
       consentProfile: "standard",
-      ...(withPolicy ? { marketPolicy: policy } : {}),
+      marketPolicy: { id: EUROPE_MARKET_POLICY_ID },
     },
     gates: Object.fromEntries(
       SHOP_RELEASE_GATES.map(g => [g, "approved"])
     ) as any,
   };
 }
-function request(country?: string, attest?: boolean) {
+function request(method = "crypto", country?: string, attest?: boolean) {
   return {
     requestKey: randomUUID(),
     sku: product().sku,
@@ -71,345 +68,249 @@ function request(country?: string, attest?: boolean) {
     locale: "en",
     buyerEmail: "fixture@sandbox.invalid",
     expectedPriceCents: 399,
-    method: "crypto",
+    method,
     ...(country !== undefined ? { buyerCountry: country } : {}),
     consents: {
       termsVersion: "test-1",
       privacyVersion: "test-1",
       termsAccepted: true,
       privacyAccepted: true,
+      cardViaCryptoAccepted: true,
       ...(attest !== undefined ? { marketDeclaration: attest } : {}),
     },
   };
 }
+function memoryDb() {
+  const rows = new Map<any, any>();
+  const tx: any = {
+    insert: (table: any) => ({
+      values: (row: any) => ({
+        onDuplicateKeyUpdate: async () => {
+          if (!rows.has(table)) rows.set(table, row);
+        },
+      }),
+    }),
+    select: () => ({
+      from: (table: any) => ({
+        where: () => ({
+          limit: async () => (rows.has(table) ? [rows.get(table)] : []),
+          for: async () => (rows.has(table) ? [rows.get(table)] : []),
+        }),
+      }),
+    }),
+  };
+  return { rows, db: { ...tx, transaction: async (fn: any) => fn(tx) } };
+}
 afterEach(() => vi.unstubAllEnvs());
-describe("versioned conservative Europe exclusion and server-side enforcement", () => {
-  it("uses 249 distinct assigned codes and blocks Europe, boundary countries, territories and invalid aliases", () => {
-    expect(SHOP_COUNTRY_CODES).toHaveLength(249);
-    expect(new Set(SHOP_COUNTRY_CODES).size).toBe(249);
-    expect(new Set(EUROPE_MARKET_EXCLUSIONS).size).toBe(
-      EUROPE_MARKET_EXCLUSIONS.length
-    );
-    for (const country of EUROPE_MARKET_EXCLUSIONS) {
-      expect(SHOP_COUNTRY_CODES).toContain(country);
-      expect(shopMarketCountryAllowed(policy, country)).toBe(false);
-    }
-    for (const country of [
-      "AT",
-      "BE",
-      "BG",
-      "HR",
-      "CY",
-      "CZ",
-      "DK",
-      "EE",
-      "FI",
-      "FR",
-      "DE",
-      "GR",
-      "HU",
-      "IE",
-      "IT",
-      "LV",
-      "LT",
-      "LU",
-      "MT",
-      "NL",
-      "PL",
-      "PT",
-      "RO",
-      "SK",
-      "SI",
-      "ES",
-      "SE",
-      "IS",
-      "LI",
-      "NO",
-      "GB",
-      "CH",
-      "RU",
-      "KZ",
-      "TR",
-      "AM",
-      "AZ",
-      "GE",
-      "GG",
-      "JE",
-      "IM",
-      "AX",
-      "FO",
-      "SJ",
-      "GF",
-      "GP",
-      "MQ",
-      "RE",
-      "YT",
-      "MF",
-      "BL",
-      "AW",
-      "BQ",
-      "CW",
-      "SX",
-      "GL",
-      "NC",
-      "PF",
-      "PM",
-      "WF",
-      "TF",
-      "AI",
-      "BM",
-      "KY",
-      "FK",
-      "GI",
-      "MS",
-      "PN",
-      "SH",
-      "GS",
-      "TC",
-      "VG",
-      "IO",
-      "BV",
-      "UK",
-      "XK",
-      "ZZ",
-      "XX",
-      "EU",
-      "us",
-      "",
-    ])
-      expect(shopMarketCountryAllowed(policy, country)).toBe(false);
-    for (const country of [
-      "US",
-      "CA",
-      "AU",
-      "NZ",
-      "JP",
-      "BR",
-      "IN",
-      "AE",
-      "SG",
-      "ZA",
-    ])
-      expect(shopMarketCountryAllowed(policy, country)).toBe(true);
-  });
-  it("rejects missing country, missing attestation and every excluded/invalid country before DB/provider creation", async () => {
-    const database = vi.fn(),
-      prepareIntent = vi.fn(),
-      s = createShopService({
+describe("new purchases no longer select, gate or store a country", () => {
+  it.each(["crypto", "card", "apple_pay", "google_pay"])(
+    "%s reaches the DB without country or declaration, including old European input",
+    async method => {
+      const boundary = Error("Offline DB boundary"),
+        database = vi.fn().mockRejectedValue(boundary),
+        prepareIntent = vi.fn(),
+        prepare = vi.fn(),
+        createCheckout = vi.fn();
+      const s = createShopService({
         enabled: () => true,
         paymentAvailable: () => true,
         catalog: () => [product()],
         database,
         prepareIntent,
+        riskpay: { available: () => true, prepare, createCheckout } as any,
       });
-    for (const value of [
-      request(),
-      request("US"),
-      request("US", false),
-      ...EUROPE_MARKET_EXCLUSIONS.map(c => request(c, true)),
-      request("UK", true),
-      request("XK", true),
-      request("ZZ", true),
-      request("us", true),
-    ])
-      await expect(s.create(value)).rejects.toThrow();
-    expect(database).not.toHaveBeenCalled();
-    expect(prepareIntent).not.toHaveBeenCalled();
-  });
-  it("denies missing/excluded country for crypto and every card method before DB or provider work", async () => {
-    const database = vi.fn(),
-      prepareIntent = vi.fn(),
-      prepare = vi.fn(),
-      createCheckout = vi.fn();
-    const riskpay = { available: () => true, prepare, createCheckout } as any;
-    const s = createShopService({
-      enabled: () => true,
-      paymentAvailable: () => true,
-      catalog: () => [product()],
-      database,
-      prepareIntent,
-      riskpay,
-    });
-    for (const method of ["crypto", "card", "apple_pay", "google_pay"]) {
       for (const value of [
-        request(undefined, true),
-        request("GB", true),
-        request("US", false),
-      ]) {
-        await expect(
-          s.create({
-            ...value,
-            method,
-            consents: { ...value.consents, cardViaCryptoAccepted: true },
-          })
-        ).rejects.toMatchObject({
-          code: "SHOP_MARKET_NOT_AVAILABLE",
-          status: 403,
-        });
-      }
+        request(method),
+        request(method, "DE", false),
+        request(method, "GB", true),
+        request(method, "US"),
+      ])
+        await expect(s.create(value)).rejects.toBe(boundary);
+      expect(database).toHaveBeenCalledTimes(4);
+      expect(prepareIntent).not.toHaveBeenCalled();
+      expect(prepare).not.toHaveBeenCalled();
+      expect(createCheckout).not.toHaveBeenCalled();
     }
-    expect(database).not.toHaveBeenCalled();
-    expect(prepareIntent).not.toHaveBeenCalled();
-    expect(prepare).not.toHaveBeenCalled();
-    expect(createCheckout).not.toHaveBeenCalled();
-  });
-  it("does not permit a supplied policy override and fails closed on unknown product policy", async () => {
-    expect(
-      shopCreateSchema.safeParse({
-        ...request("GB", true),
-        marketPolicy: { id: "allow-all" },
-      }).success
-    ).toBe(false);
-    for (const marketPolicy of [
-      null,
-      { id: "allow-all" },
-      { id: EUROPE_MARKET_POLICY_ID, excludedCountryCodes: [] },
+  );
+  it.each(
+    ["crypto", "card", "apple_pay", "google_pay"].flatMap(method => [
+      { method, country: undefined },
+      { method, country: "DE" },
     ])
-      expect(
-        isReleasedShopProduct({
-          ...product(),
-          legal: { ...product().legal, marketPolicy },
-        } as any)
-      ).toBe(false);
-  });
-  it("allows an eligible declaration to reach DB while legacy no-policy definitions need no country", async () => {
-    const boundary = Error("Offline DB boundary"),
-      database = vi.fn().mockRejectedValue(boundary);
-    const s = createShopService({
-      enabled: () => true,
-      paymentAvailable: () => true,
-      catalog: () => [product()],
-      database,
-    });
-    await expect(s.create(request("US", true))).rejects.toBe(boundary);
-    const legacy = createShopService({
-      enabled: () => true,
-      paymentAvailable: () => true,
-      catalog: () => [product(false)],
-      database,
-    });
-    await expect(legacy.create(request())).rejects.toBe(boundary);
-    const parsed = shopCreateSchema.parse(request());
-    expect(parsed).not.toHaveProperty("buyerCountry");
-    expect(parsed.consents).not.toHaveProperty("marketDeclaration");
-  });
-  it("captures real create snapshot fields and covers them with the existing identity hash without a new column", async () => {
-    vi.stubEnv(
-      "ORDER_SIGNING_SECRET",
-      "offline-market-snapshot-signing-secret-20261211"
-    );
-    const rows = new Map<any, any>();
-    const tx: any = {
-      insert: (table: any) => ({
-        values: (row: any) => ({
-          onDuplicateKeyUpdate: async () => rows.set(table, row),
+  )(
+    "$method creates a country-free snapshot with country=$country and reaches only the injected provider boundary",
+    async ({ method, country }) => {
+      vi.stubEnv(
+        "ORDER_SIGNING_SECRET",
+        "offline-no-country-snapshot-signing-secret-20261212"
+      );
+      const { rows, db } = memoryDb(),
+        stop = Error("Stop at offline provider boundary");
+      const prepareIntent = vi.fn(async () => {
+          throw stop;
         }),
-      }),
-      select: () => ({
-        from: (table: any) => ({
-          where: () => ({
-            limit: async () => [rows.get(table)],
-            for: async () => [rows.get(table)],
-          }),
+        prepare = vi.fn(() => {
+          throw stop;
         }),
-      }),
-    };
-    const db: any = { ...tx, transaction: async (fn: any) => fn(tx) },
-      s = createShopService({
+        createCheckout = vi.fn();
+      const s = createShopService({
         enabled: () => true,
         paymentAvailable: () => true,
         catalog: () => [product()],
         database: async () => db,
-        prepareIntent: async () => {
-          throw Error("Stop before provider");
-        },
+        prepareIntent,
+        riskpay: { available: () => true, prepare, createCheckout } as any,
       });
-    await expect(s.create(request("US", true))).rejects.toMatchObject({
-      code: "SHOP_PAYMENT_UNAVAILABLE",
-    });
-    const row = rows.get(shopOrders),
-      snapshot = JSON.parse(row.termsSnapshotJson);
-    expect(rows.has(shopPayments)).toBe(true);
-    expect(snapshot.buyerCountry).toBe("US");
-    expect(snapshot.marketPolicy).toMatchObject({
-      id: EUROPE_MARKET_POLICY_ID,
-      buyerCountry: "US",
-      assessment: "buyer-self-declaration-only",
-      currentLocationOutsideExcludedMarketsDeclared: true,
-    });
-    expect(snapshot.marketPolicy.excludedCountryCodes).toEqual(
-      EUROPE_MARKET_EXCLUSIONS
-    );
-    expect(snapshot.declarations.marketDeclaration).toBe(
-      shopCheckoutCopy.en.marketDeclaration
-    );
-    expect(shopOrderIdentity(row)).toBe(row.identityHash);
-    snapshot.buyerCountry = "GB";
-    expect(
-      shopOrderIdentity({ ...row, termsSnapshotJson: JSON.stringify(snapshot) })
-    ).not.toBe(row.identityHash);
-  });
-});
-describe("four-language market choice before payment", () => {
-  it.each(SHOP_LANGUAGES)(
-    "requires an actual eligible country and unchecked declaration in %s without preselection",
-    async locale => {
-      const p = product(),
-        wire = {
-          ...p,
-          ...p.copy[locale],
-          legal: { ...p.legal, conditions: p.legal.conditions[locale] },
-        };
-      const dom = new JSDOM(renderShopCheckoutPage(locale, "buy", p.sku), {
-          url: "https://shop.sandbox.invalid/shop/buy/" + p.sku,
-          runScripts: "outside-only",
-        }),
-        w = dom.window as any;
-      const network = vi.fn(async () => ({
-        ok: true,
-        json: async () => ({
-          products: [wire],
-          capabilities: {
-            crypto: true,
-            card: false,
-            apple_pay: false,
-            google_pay: false,
-          },
-        }),
-      }));
-      w.fetch = network;
-      w.eval(shopCheckoutScript);
-      await new Promise(r => setTimeout(r, 0));
-      const form = w.document.getElementById("purchase"),
-        select = form.elements.buyerCountry,
-        check = form.elements.marketDeclaration;
-      expect(w.document.getElementById("market").hidden).toBe(false);
-      expect(select.value).toBe("");
-      expect(check.checked).toBe(false);
-      expect(select.options).toHaveLength(250);
-      expect(w.document.getElementById("market").textContent).toContain(
-        shopCheckoutCopy[locale].marketNotice
+      const value =
+        country === undefined
+          ? request(method)
+          : request(method, country, true);
+      if (method === "crypto")
+        await expect(s.create(value)).rejects.toMatchObject({
+          code: "SHOP_PAYMENT_UNAVAILABLE",
+        });
+      else await expect(s.create(value)).rejects.toBe(stop);
+      const row = rows.get(shopOrders),
+        snapshot = JSON.parse(row.termsSnapshotJson);
+      expect(rows.get(shopPayments).method).toBe(method);
+      expect(snapshot).not.toHaveProperty("buyerCountry");
+      expect(snapshot).not.toHaveProperty("marketPolicy");
+      expect(snapshot.legal).not.toHaveProperty("marketPolicy");
+      expect(snapshot.consents).not.toHaveProperty("marketDeclaration");
+      expect(snapshot.declarations).not.toHaveProperty("marketDeclaration");
+      expect(snapshot.declarations).toHaveProperty("terms");
+      expect(snapshot.declarations).toHaveProperty("privacy");
+      expect(snapshot.legal.conditions.en).toBe("Fixture terms");
+      expect(shopOrderIdentity(row)).toBe(row.identityHash);
+      // Ignored stale country values do not even affect the new request fingerprint.
+      const {
+        buyerCountry: _country,
+        consents: oldConsents,
+        ...fields
+      } = shopCreateSchema.parse(value);
+      const { marketDeclaration: _declaration, ...consents } = oldConsents;
+      expect(snapshot.requestHash).toBe(
+        shopDigest(JSON.stringify({ ...fields, consents }))
       );
-      form.elements.buyerEmail.value = "fixture@sandbox.invalid";
-      for (const name of ["termsAccepted", "privacyAccepted"])
-        form.elements[name].checked = true;
-      form.querySelector("[name=paymentMethod]").checked = true;
-      select.value = "GB";
-      select.dispatchEvent(new w.Event("change", { bubbles: true }));
-      check.checked = true;
-      form.dispatchEvent(new w.Event("input", { bubbles: true }));
-      expect(w.document.getElementById("market-blocked").hidden).toBe(false);
-      expect(w.document.getElementById("place-order").disabled).toBe(true);
-      form.dispatchEvent(new w.Event("submit", { cancelable: true }));
-      await Promise.resolve();
-      expect(network).toHaveBeenCalledTimes(1);
-      select.value = "US";
-      select.dispatchEvent(new w.Event("change", { bubbles: true }));
-      expect(check.checked).toBe(false);
-      check.checked = true;
-      form.dispatchEvent(new w.Event("input", { bubbles: true }));
-      expect(w.document.getElementById("place-order").disabled).toBe(false);
-      dom.window.close();
+      if (method === "crypto") {
+        expect(prepareIntent).toHaveBeenCalledTimes(1);
+        expect(prepare).not.toHaveBeenCalled();
+      } else {
+        expect(prepare).toHaveBeenCalledTimes(1);
+        expect(prepareIntent).not.toHaveBeenCalled();
+      }
+      expect(createCheckout).not.toHaveBeenCalled();
     }
   );
+  it("keeps independent payment and consent gates intact", async () => {
+    const database = vi.fn(),
+      s = createShopService({
+        enabled: () => true,
+        paymentAvailable: () => true,
+        catalog: () => [product()],
+        database,
+        riskpay: { available: () => true } as any,
+      });
+    const value = request("card");
+    await expect(
+      s.create({
+        ...value,
+        consents: { ...value.consents, cardViaCryptoAccepted: false },
+      })
+    ).rejects.toMatchObject({ code: "SHOP_CONSENT_REQUIRED" });
+    await expect(
+      s.create({ ...request(), expectedPriceCents: 1 })
+    ).rejects.toMatchObject({ code: "SHOP_PRICE_CHANGED" });
+    expect(database).not.toHaveBeenCalled();
+  });
+  it("leaves stored country snapshots, legacy identity hashes and paid status/access unchanged", async () => {
+    vi.stubEnv(
+      "ORDER_SIGNING_SECRET",
+      "offline-no-country-snapshot-signing-secret-20261212"
+    );
+    const { rows, db } = memoryDb(),
+      p = product(),
+      created = new Date("2026-12-01T00:00:00Z"),
+      expiry = new Date("2027-12-01T00:00:00Z");
+    const row: any = {
+      id: randomUUID(),
+      requestKey: randomUUID(),
+      sku: p.sku,
+      edition: p.edition,
+      format: p.format,
+      locale: "en",
+      contentLocale: "en",
+      buyerEmail: "legacy@sandbox.invalid",
+      priceCents: 399,
+      currency: "USD",
+      assetManifestJson: JSON.stringify(p.assets),
+      termsSnapshotJson: JSON.stringify({
+        legal: p.legal,
+        title: "Legacy purchase",
+        buyerCountry: "DE",
+        marketPolicy: { id: EUROPE_MARKET_POLICY_ID, buyerCountry: "DE" },
+        consents: { marketDeclaration: true },
+        declarations: { marketDeclaration: "Original declaration" },
+      }),
+      state: "paid",
+      createdAt: created,
+      expiresAt: expiry,
+    };
+    const token = shopOrderToken(row);
+    row.orderTokenHash = shopDigest(token);
+    // This is the pre-removal hash format, independent from the current helper.
+    row.identityHash = createHash("sha256")
+      .update(
+        JSON.stringify([
+          row.id,
+          row.requestKey,
+          row.sku,
+          row.edition,
+          row.format,
+          row.locale,
+          row.contentLocale,
+          row.buyerEmail,
+          row.priceCents,
+          row.currency,
+          row.assetManifestJson,
+          row.termsSnapshotJson,
+          row.orderTokenHash,
+        ])
+      )
+      .digest("hex");
+    rows.set(shopOrders, row);
+    rows.set(shopPayments, {
+      id: randomUUID(),
+      orderId: row.id,
+      identityHash: row.identityHash,
+      provider: "direct",
+      method: "crypto",
+      state: "paid",
+      expiresAt: expiry,
+    });
+    rows.set(shopEntitlements, {
+      state: "active",
+      assetManifestJson: row.assetManifestJson,
+      expiresAt: expiry,
+    });
+    const before = JSON.stringify(row);
+    const s = createShopService({
+      enabled: () => true,
+      database: async () => db,
+      now: () => new Date("2026-12-12T00:00:00Z"),
+      catalog: () => [],
+    });
+    const status = await s.status(token);
+    expect(status.state).toBe("paid");
+    expect(status.buyerCountry).toBe("DE");
+    expect(status.legal.marketPolicy).toEqual(p.legal.marketPolicy);
+    expect(status.files).toHaveLength(1);
+    expect(JSON.stringify(row)).toBe(before);
+    expect(shopOrderIdentity(row)).toBe(row.identityHash);
+    const changed = JSON.parse(row.termsSnapshotJson);
+    changed.buyerCountry = "US";
+    expect(
+      shopOrderIdentity({ ...row, termsSnapshotJson: JSON.stringify(changed) })
+    ).not.toBe(row.identityHash);
+  });
 });

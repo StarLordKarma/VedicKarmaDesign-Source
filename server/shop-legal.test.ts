@@ -22,9 +22,11 @@ it("provides readable seller details and both legal notices in all four language
 import { SHOP_TERMS_VERSION } from "../shared/shop-merchant";
 import { shopLegalCopy } from "../shared/shop-legal-copy";
 import { SHOP_LANGUAGES } from "../shared/shop-contract";
+import { shopDisclaimerCopy } from "../shared/shop-disclaimer";
+import { shopCheckoutCopy } from "../shared/shop-copy";
 
 it("versions the changed contract and preserves the standard/conditional-early distinction in every published notice", () => {
-  expect(SHOP_TERMS_VERSION).toBe("digital-2026-12-12-disclaimer");
+  expect(SHOP_TERMS_VERSION).toBe("digital-2026-12-12-no-country");
   const requirements = {
     en: [
       /standard purchase/i,
@@ -77,57 +79,9 @@ it("versions the changed contract and preserves the standard/conditional-early d
   }
 });
 
-it("states the European residence restriction for new PDF purchases and limits residence processing without publishing extra personal contact fields", () => {
-  const requirements = {
-    en: {
-      terms: [
-        /New PDF purchases/i,
-        /residing in European countries/i,
-        /existing purchase/i,
-      ],
-      privacy: [
-        /country of residence/i,
-        /do not request GPS/i,
-        /do not use the residence country for optional audience analytics/i,
-      ],
-    },
-    ru: {
-      terms: [
-        /Новые покупки PDF/i,
-        /проживающим в европейских странах/i,
-        /уже совершённой покупке/i,
-      ],
-      privacy: [
-        /Страна проживания/i,
-        /не запрашиваем GPS/i,
-        /не используем страну проживания в необязательной аналитике/i,
-      ],
-    },
-    de: {
-      terms: [
-        /Neue PDF-Käufe/i,
-        /Wohnsitz in europäischen Ländern/i,
-        /bereits geschlossenen Kaufvertrag/i,
-      ],
-      privacy: [
-        /Wohnsitzland erforderlich/i,
-        /keine GPS-Position/i,
-        /Wohnsitzland nicht für optionale Reichweitenanalysen/i,
-      ],
-    },
-    es: {
-      terms: [
-        /nuevas compras de PDF/i,
-        /residen en países europeos/i,
-        /compra ya realizada/i,
-      ],
-      privacy: [
-        /país de residencia/i,
-        /No solicitamos la ubicación GPS/i,
-        /ni utilizamos el país de residencia para la analítica opcional/i,
-      ],
-    },
-  };
+it("removes current country restrictions and data demands while retaining the approved notice and mandatory rights in all four languages", () => {
+  const forbidden =
+    /European countries|country of residence|current location|GPS|европейских странах|Страна проживания|местоположение|Wohnsitz|europäischen Ländern|GPS-Position|país de residencia|países europeos|ubicación/i;
   expect(Object.keys(SHOP_MERCHANT).sort()).toEqual([
     "address",
     "email",
@@ -135,11 +89,14 @@ it("states the European residence restriction for new PDF purchases and limits r
   ]);
   expect(SHOP_MERCHANT.name).toBe("Vedic Guru");
   for (const locale of SHOP_LANGUAGES) {
+    expect(shopLegalCopy[locale].terms.slice(0, 2)).toEqual([
+      shopDisclaimerCopy[locale].purpose,
+      shopDisclaimerCopy[locale].rights,
+    ]);
+    expect(shopCheckoutCopy[locale].marketCountry).toBeTruthy(); // historical private receipts still have their label
     for (const kind of ["terms", "privacy"] as const) {
       const html = renderShopLegal(kind, locale);
-      for (const requirement of requirements[locale][kind])
-        expect(html).toMatch(requirement);
-      // All authored paragraphs must reach the readable legal page, without locale fallback.
+      expect(html).not.toMatch(forbidden);
       for (const paragraph of shopLegalCopy[locale][kind])
         expect(html).toContain(paragraph);
       expect(html).not.toMatch(/<script|type="hidden"|type="checkbox"|tel:/i);
